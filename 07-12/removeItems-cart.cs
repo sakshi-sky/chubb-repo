@@ -1,0 +1,1 @@
+// This code removes items from the cart and updates the total price accordingly.

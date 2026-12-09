@@ -1,0 +1,1 @@
+// This code adds items to the cart and displays the total price.
