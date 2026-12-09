@@ -1,0 +1,22 @@
+Create a Simple Calculator application in c#
+
+Create a simple C# .NET 10 console application for order management. The application should allow users to create an order, display all orders, search for an order by ID and cancel an order. Each order should have an OrderID, CustomerName, ProductName, Quantity and UnitPrice. Store data in memory using a List. Keep everything in Program.cs. Do not use a database, external packages or design patterns. Build and run the application.
+
+Explain the existing application, its execution flow, data structures and methods. Do not modify any files.
+
+Add validation to reject duplicate order IDs, empty customer names, negative prices and quantities less than one. Preserve existing functionality and do not introduce external dependencies.
+
+Prepare an implementation plan for adding order discounts and order status tracking. Identify affected methods, edge cases and potential risks. Do not modify any files.
+
+Implement the approved plan. Build the application and verify the existing functionality.
+
+Review the selected method in Program.cs. Identify logical errors, missing validations and unnecessary complexity. Do not modify the code.
+
+Refactor the application into Models, Services and Program.cs. Separate business logic from console input and output. Preserve all existing functionality.
+
+Review the current implementation against all five SOLID principles. Explain violations using examples from the existing code.
+
+Refactor the application to apply Single Responsibility and Open/Close principles. Keep the implementation simple.
+
+Implement the Strategy design pattern for discount calculation. Support regular customers, premium customers and corporate customers with discounts of 0%, 10% and 15% respectively.
+
