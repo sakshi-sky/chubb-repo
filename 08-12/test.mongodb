@@ -1,0 +1,83 @@
+db.employees.insertMany([
+    {
+        employeeId: 102,
+        name: "Priya",
+        department: "HR",
+        salary: 45000,
+        city: "Mumbai",
+        skills: ["Recruitment", "Excel"]
+    },
+    {
+        employeeId: 103,
+        name: "Arjun",
+        department: "IT",
+        salary: 85000,
+        city: "Hyderabad",
+        skills: ["Java", "MongoDB"]
+    },
+    {
+        employeeId: 104,
+        name: "Sneha",
+        department: "Finance",
+        salary: 55000,
+        city: "Delhi",
+        skills: ["Accounting", "Excel"]
+    },
+    {
+        employeeId: 105,
+        name: "David",
+        department: "Sales",
+        salary: 40000,
+        city: "Bangalore",
+        skills: ["Marketing", "CRM"]
+    },
+    {
+        employeeId: 106,
+        name: "Neha",
+        department: "IT",
+        salary: 75000,
+        city: "Bangalore",
+        skills: ["Python", "SQL"]
+    },
+    {
+        employeeId: 107,
+        name: "Amit",
+        department: "Finance",
+        salary: 60000,
+        city: "Mumbai",
+        skills: ["Accounting", "SQL"]
+    },
+    {
+        employeeId: 108,
+        name: "Sara",
+        department: "HR",
+        salary: 48000,
+        city: "Hyderabad",
+        skills: ["Recruitment", "Communication"]
+    }
+])
+
+
+db.employees.find()
+
+db.employees.find({ department: "IT" })
+
+db.employees.find({ salary: { $gt: 50000 } })
+
+db.employees.find({ city: "Hyderabad", department : "IT"})
+
+db.employees.find({ $or: [ { department: "IT" }, { department: "Finance" } ] })
+
+db.employees.find(
+    {},
+    {name : 1, salary : 1, _id : 0}
+)
+
+db.employees.find().sort({ salary: -1 })
+
+
+db.employees.countDocuments()
+
+db.employees.countDocuments({ department: "IT" })
+
+db.employees.updateMany({department: "IT"}, { $mul: { salary: 1.10 } })

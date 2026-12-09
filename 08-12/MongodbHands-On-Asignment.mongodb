@@ -1,0 +1,47 @@
+db.products.insertOne(
+    {
+        productId: 111,
+        name : "IPhone 18",
+        category : "Electronics",
+        price : 150000,
+        stock : 50,
+        brand : "Apple",
+        features : ["5G", "OLED Display", "Face ID"]
+    }
+)
+
+db.products.find()
+
+db.products.find({productId : 105})
+
+db.products.find({category : "Electronics"})
+
+db.products.find({price : {$gt : 10000}})
+
+db.products.find({price : {$gt : 3000, $lt : 15000}})
+
+db.products.find({category : "Electronics", stock : {$gt : 20}})
+
+db.products.find({$or : [{category : "Sports"}, {category : "Furniture"}]})
+
+db.products.find({features : "Bluetooth"})
+
+db.products.find({}, {name : 1, price : 1, brand : 1, _id : 0})
+
+db.products.find().sort({price : -1}).limit(3)
+
+db.products.countDocuments({category : "Electronics"})
+
+db.products.updateOne({name : "Laptop"}, {$set : {price : 60000}})
+
+db.products.updateOne({name : "Smartphone"}, {$inc : {stock : 10}})
+
+db.products.updateMany({category : "Furniture"}, {$mul : {price : 1.15}})
+
+db.products.updateOne({name : "Headphones"}, {$addtoSet : {features : "Noise Cancellation"}})
+
+db.products.deleteOne({name : "Study Table"}, {$pull : {features : "Storage"}})
+
+db.products.deleteOne({productId : 110})
+
+db.products.deleteMany({category : "Sports"})
