@@ -12,8 +12,15 @@ It is meant to keep daily updates of the .Net FSD track sessions along with docu
 | 10-12 | JavaScript and Angular Basics |
 
 ## Structure
-sakshi-sky/chubb-repo/
+
+## Structure
+```text
+chubb-repo/
+│
 ├── 07-12/
 ├── 08-12/
-├── ...        
+├── 09-12/
+├── ...
+│
 └── README.md
+```
