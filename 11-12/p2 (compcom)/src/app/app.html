@@ -1,0 +1,43 @@
+<h1>User Directory</h1>
+
+<button (click)="loadUsers()">Load Users</button>
+
+<p>{{ status() }}</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>City</th>
+      <th>Company</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (user of users(); track user.id) {
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.address.city }}</td>
+        <td>{{ user.company.name }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<hr />
+
+<h2>Parent Component: App</h2>
+<p>Parent salary: {{ salary }}</p>
+
+<app-employee
+  [employeeName]="name"
+  [salary]="salary"
+  [department]="department"
+  (salaryChanged)="updateSalary($event)"
+></app-employee>
+
+<router-outlet />

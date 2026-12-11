@@ -1,0 +1,17 @@
+<h3>Child Component: Employee</h3>
+
+<p>Name: {{ employeeName() }}</p>
+<p>Department: {{ department() }}</p>
+<p>Current Salary: {{ salary() }}</p>
+
+<button (click)="increaseSalary()">
+    Increase Salary
+</button>
+
+<button (click)="decreaseSalary()">
+    Decrease Salary
+</button>
+
+<button (click)="resetSalary()">
+    Reset Salary
+</button>

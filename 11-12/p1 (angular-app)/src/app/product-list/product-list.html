@@ -1,0 +1,91 @@
+<h3>Product List</h3>
+
+<!-- Requirement 6: Show / Hide with @if -->
+<button (click)="toggleProducts()">
+  @if (showProducts()) {
+    Hide Products
+  } @else {
+    Show Products
+  }
+</button>
+
+<button class="danger" (click)="clearAll()">Clear All Products</button>
+<button (click)="resetProducts()">Reset Products</button>
+
+@if (showProducts()) {
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Category</th>
+        <th class="num">Price</th>
+        <th class="num">Stock</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- Requirement 1: @for  |  Requirement 2: $index -->
+      @for (product of products(); track product.id; let i = $index) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.category }}</td>
+          <td class="num">{{ product.price }}</td>
+          <td class="num">{{ product.stock }}</td>
+
+          <!-- Requirements 3, 4, 5: stock status -->
+          <td>
+            @if (product.stock > 5) {
+              <strong class="in-stock">In Stock</strong>
+            } @else if (product.stock >= 1) {
+              <strong class="low-stock">Low Stock</strong>
+            } @else {
+              <strong class="out-of-stock">Out of Stock</strong>
+            }
+          </td>
+
+          <!-- Requirement 7: Delete button -->
+          <td>
+            <button class="danger" (click)="deleteProduct(product.id)">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <!-- Requirement 9: @empty -->
+        <tr>
+          <td colspan="8" class="empty">No products available</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+<!-- Requirement 10: @switch for categories -->
+<h3>Category Information</h3>
+
+@for (category of categories; track category) {
+  <button [class.active]="selectedCategory() === category" (click)="selectCategory(category)">
+    {{ category }}
+  </button>
+}
+
+<div class="info">
+  @switch (selectedCategory()) {
+    @case ('Electronics') {
+      <p><strong>Electronics:</strong> Laptops, smartphones and monitors. Usually have a warranty and higher prices.</p>
+    }
+    @case ('Accessories') {
+      <p><strong>Accessories:</strong> Keyboards, mice and other add-ons used along with devices.</p>
+    }
+    @case ('Furniture') {
+      <p><strong>Furniture:</strong> Desks, chairs and storage for the office or home.</p>
+    }
+    @default {
+      <p>Select a category to see its information.</p>
+    }
+  }
+</div>

@@ -1,0 +1,60 @@
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  background: #f3f4f6;
+}
+
+.num {
+  text-align: right;
+}
+
+button {
+  margin-right: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button.active {
+  background: #2563eb;
+  color: white;
+}
+
+button.danger {
+  color: #b91c1c;
+}
+
+.in-stock {
+  color: #15803d;
+}
+
+.low-stock {
+  color: #b45309;
+}
+
+.out-of-stock {
+  color: #b91c1c;
+}
+
+.empty {
+  text-align: center;
+  color: #6b7280;
+  padding: 16px;
+}
+
+.info {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+}

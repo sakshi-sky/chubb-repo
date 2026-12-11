@@ -1,0 +1,21 @@
+<h2>Edit Employee Details</h2>
+
+<label>Employee Name:</label>
+<input type="text" [(ngModel)]="employeeName">
+
+<br><br>
+
+<label>Department:</label>
+<input type="text" [(ngModel)]="department">
+
+<br><br>
+
+<label>Salary:</label>
+<input type="number" [(ngModel)]="salary">
+
+<h3>Updated Employee Details</h3>
+
+<p>Name: {{ employeeName }}</p>
+<p>Department: {{ department }}</p>
+<p>Salary: {{ salary }}</p>
+<p>Annual Salary: {{ salary * 12 }}</p>

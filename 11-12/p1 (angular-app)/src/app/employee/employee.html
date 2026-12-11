@@ -1,0 +1,39 @@
+<p>Current Salary: {{ salary }}</p>
+
+<button (click)="increaseSalary()">
+    Increase Salary
+</button>
+
+<button (click)="decreaseSalary()">
+    Decrease Salary
+</button>
+
+<button (click)="resetSalary()">
+    Reset Salary
+</button>
+
+<hr />
+
+<label>
+  <input type="checkbox" [checked]="isChecked" (change)="onCheckboxChange($event)" />
+  Accept terms
+</label>
+<p>{{ isChecked ? 'checkbox checked' : 'checkbox not checked' }}</p>
+
+<hr />
+
+<label>
+  <input type="radio" name="gender" value="Male" (change)="onRadioChange('Male')" />
+  Male
+</label>
+<label>
+  <input type="radio" name="gender" value="Female" (change)="onRadioChange('Female')" />
+  Female
+</label>
+<p>{{ selectedGender ? 'Radio button selected: ' + selectedGender : 'Radio button not selected' }}</p>
+
+<hr />
+
+<input type="text" placeholder="Type something" (change)="onTextChange($event)" (blur)="onTextBlur($event)" />
+<p>onChange value: {{ changeValue }}</p>
+<p>onBlur value: {{ blurValue }} (blurred {{ blurCount }} times)</p>

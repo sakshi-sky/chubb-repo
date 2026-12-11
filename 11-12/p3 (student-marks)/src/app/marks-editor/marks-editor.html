@@ -1,0 +1,18 @@
+<section class="card">
+  <h2>Child Component – Update Marks</h2>
+  <hr />
+
+  @for (subject of subjects; track subject.key) {
+    <div class="row">
+      <strong>{{ subject.label }}</strong>
+
+      <div class="controls">
+        <button class="round" (click)="change(subject.key, -step)" aria-label="Decrease">−</button>
+        <span class="mark">{{ marks()[subject.key] }}</span>
+        <button class="round" (click)="change(subject.key, step)" aria-label="Increase">+</button>
+      </div>
+    </div>
+  }
+
+  <button class="reset" (click)="resetMarks()">Reset Marks</button>
+</section>

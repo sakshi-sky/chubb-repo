@@ -1,0 +1,39 @@
+<div class="outer-card">
+  <h1>Student Marks Management</h1>
+
+  <!-- PARENT COMPONENT -->
+  <section class="card">
+    <h2>Parent Component – Result Summary</h2>
+    <hr />
+
+    <div class="row">
+      <span>Student Name</span>
+      <span class="value">{{ studentName }}</span>
+    </div>
+    <div class="row">
+      <span>Total Marks</span>
+      <strong>{{ total() }} / {{ maxTotal }}</strong>
+    </div>
+    <div class="row">
+      <span>Percentage</span>
+      <strong>{{ percentage().toFixed(2) }}%</strong>
+    </div>
+    <div class="row">
+      <span>Result</span>
+      <strong [class.pass]="result() === 'PASS'" [class.fail]="result() === 'FAIL'">
+        {{ result() }}
+      </strong>
+    </div>
+  </section>
+
+  <div class="flow">
+    <span class="down">↓ <code>input()</code></span>
+    <span class="up">↑ <code>output()</code></span>
+  </div>
+
+  <!-- CHILD COMPONENT -->
+  <app-marks-editor
+    [marks]="marks()"
+    (marksChanged)="onMarksChanged($event)"
+  ></app-marks-editor>
+</div>

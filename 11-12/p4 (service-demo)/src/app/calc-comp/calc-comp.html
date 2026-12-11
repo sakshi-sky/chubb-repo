@@ -1,0 +1,10 @@
+<h2>Calculator</h2>
+
+<button (click)="add()">Add</button>
+<button (click)="sub()">Sub</button>
+<button (click)="mul()">Mul</button>
+<button (click)="div()">Div</button>
+
+@if (result() !== null) {
+  <p>{{ operation() }} = <strong>{{ result() }}</strong></p>
+}
