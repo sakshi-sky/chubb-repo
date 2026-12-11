@@ -16,11 +16,9 @@ It is meant to keep daily updates of the .Net FSD track sessions along with docu
 ## Structure
 ```text
 chubb-repo/
-│
 ├── 07-12/
 ├── 08-12/
 ├── 09-12/
 ├── ...
-│
 └── README.md
 ```
