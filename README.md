@@ -11,9 +11,7 @@ It is meant to keep daily updates of the .Net FSD track sessions along with docu
 | 09-12 | SOLID Principlles, SDLC and Agile |
 | 10-12 | JavaScript and Angular Basics |
 
-## Structure
-
-## Structure
+## Repo Structure
 ```text
 chubb-repo/
 ├── 07-12/
