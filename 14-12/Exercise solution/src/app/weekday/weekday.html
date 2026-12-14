@@ -1,0 +1,37 @@
+<h2> Select a Day </h2>
+
+@for (i of [1, 2, 3, 4, 5, 6, 7]; track i){
+    <button (click) = "changeDay(i)">
+        {{ i }}
+    </button>
+}
+
+<h3> Selected Day: </h3>
+
+@switch (day)
+{
+    @case(1){
+        Monday
+    }
+    @case(2){
+        Tuesday
+    }
+    @case(3){
+        Wednesday
+    }
+    @case(4){
+        Thursday
+    }
+    @case(5){
+        Friday
+    }
+    @case(6){
+        Saturday
+    }
+    @case(7){
+        Sunday
+    }
+    @default{
+        Invalid Day
+    }
+}
