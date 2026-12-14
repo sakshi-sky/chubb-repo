@@ -1,0 +1,72 @@
+<div class="container">
+
+  @if (cart.lines().length === 0) {
+
+    <div class="box empty">
+      <h1>Your Shopzy Cart is empty</h1>
+      <p>Add something you like and it will show up here.</p>
+      <a class="btn" routerLink="/products">Continue shopping</a>
+    </div>
+
+  } @else {
+
+    <div class="layout">
+
+      <section class="box items">
+        <h1>Shopping Cart</h1>
+        <p class="price-head">Price</p>
+
+        @for (line of cart.lines(); track line.productId) {
+          <article class="line">
+            <a class="pic" [routerLink]="['/products', line.product.id]">
+              <img [src]="line.product.thumbnail" [alt]="line.product.name" />
+            </a>
+
+            <div class="detail">
+              <a class="name" [routerLink]="['/products', line.product.id]">{{ line.product.name }}</a>
+              <p class="stock">In stock</p>
+              <p class="meta">Eligible for FREE delivery by {{ products.deliveryDate | date: 'EEE, d MMM' }}</p>
+
+              <div class="actions">
+                <label>
+                  Qty:
+                  <select [value]="line.qty" (change)="changeQty(line, $any($event.target).value)">
+                    @for (n of quantityOptions(line); track n) {
+                      <option [value]="n" [selected]="n === line.qty">{{ n }}</option>
+                    }
+                  </select>
+                </label>
+                <button class="link" type="button" (click)="remove(line)">Delete</button>
+              </div>
+            </div>
+
+            <div class="amount">
+              <strong>{{ line.lineTotal | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+              @if (line.qty > 1) {
+                <span class="meta">{{ line.product.price | currency: 'INR' : 'symbol' : '1.0-0' }} each</span>
+              }
+            </div>
+          </article>
+        }
+
+        <p class="subtotal-line">
+          Subtotal ({{ cart.count() }} {{ cart.count() === 1 ? 'item' : 'items' }}):
+          <strong>{{ cart.subtotal() | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+        </p>
+      </section>
+
+      <aside class="box summary">
+        <p class="free">Your order is eligible for FREE delivery.</p>
+        <p class="sub">
+          Subtotal ({{ cart.count() }} {{ cart.count() === 1 ? 'item' : 'items' }}):
+          <strong>{{ cart.subtotal() | currency: 'INR' : 'symbol' : '1.0-0' }}</strong>
+        </p>
+        <p class="save">You save {{ cart.savings() | currency: 'INR' : 'symbol' : '1.0-0' }} on M.R.P.</p>
+        <a class="btn wide" routerLink="/payment">Proceed to Buy</a>
+      </aside>
+
+    </div>
+
+  }
+
+</div>

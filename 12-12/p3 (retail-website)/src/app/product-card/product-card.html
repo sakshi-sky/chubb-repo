@@ -1,0 +1,25 @@
+<a class="pic" [routerLink]="['/products', product().id]">
+  <img [src]="product().thumbnail" [alt]="product().name" loading="lazy" />
+</a>
+
+<div class="info">
+  <a class="name" [routerLink]="['/products', product().id]">{{ product().name }}</a>
+
+  <app-rating [value]="product().rating" [reviews]="product().reviews" />
+
+  <div class="price-row">
+    <span class="price">{{ product().price | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+    <span class="mrp">M.R.P. {{ product().mrp | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+    <span class="off">({{ products.discount(product()) }}% off)</span>
+  </div>
+
+  @if (product().stock < 10) {
+    <p class="low">Only {{ product().stock }} left in stock</p>
+  }
+
+  <p class="delivery">
+    <strong>FREE delivery</strong> {{ products.deliveryDate | date: 'EEE, d MMM' }}
+  </p>
+
+  <button class="btn" type="button" (click)="onAdd()">Add to Cart</button>
+</div>

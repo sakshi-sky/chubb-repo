@@ -1,0 +1,206 @@
+<div class="container">
+
+  @switch (step()) {
+
+    @case ('form') {
+
+      <h1 class="page-title">Select a payment method</h1>
+
+      @if (cart.lines().length === 0) {
+
+        <div class="box">
+          <p>Your cart is empty, so there is nothing to pay for.</p>
+          <a class="btn" routerLink="/products">Continue shopping</a>
+        </div>
+
+      } @else {
+
+        <div class="layout">
+
+          <section class="box">
+
+            @if (notice()) {
+              <p class="notice">{{ notice() }}</p>
+            }
+
+            <p class="demo">
+              This is a demo payment page. The details below are dummy data and no real money is charged.
+              <button class="link" type="button" (click)="fillDummy()">Reset dummy details</button>
+            </p>
+
+            <form #payForm="ngForm" (ngSubmit)="pay()" novalidate>
+
+              <div class="methods">
+                <label class="method" [class.on]="method === 'card'">
+                  <input type="radio" name="method" value="card" [(ngModel)]="method" />
+                  Credit or debit card
+                </label>
+                <label class="method" [class.on]="method === 'upi'">
+                  <input type="radio" name="method" value="upi" [(ngModel)]="method" />
+                  UPI
+                </label>
+              </div>
+
+              @if (method === 'card') {
+
+                <div class="fields">
+                  <label for="cardNumber">Card number
+                    @if (cardBrand) { <span class="brand">{{ cardBrand }}</span> }
+                  </label>
+                  <input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="off"
+                         [ngModel]="card.number" (ngModelChange)="onCardNumber($event)"
+                         required pattern="\d{4} \d{4} \d{4} \d{4}" #cardNumber="ngModel"
+                         placeholder="1234 5678 9012 3456" />
+                  @if (cardNumber.invalid && cardNumber.touched) {
+                    <p class="err">Enter a 16 digit card number.</p>
+                  }
+
+                  <label for="cardName">Name on card</label>
+                  <input id="cardName" name="cardName" [(ngModel)]="card.name"
+                         required minlength="3" #cardName="ngModel" />
+                  @if (cardName.invalid && cardName.touched) {
+                    <p class="err">Enter the name printed on the card.</p>
+                  }
+
+                  <div class="pair">
+                    <div>
+                      <label for="expiry">Expiry (MM/YY)</label>
+                      <input id="expiry" name="expiry" inputmode="numeric" autocomplete="off"
+                             [ngModel]="card.expiry" (ngModelChange)="onExpiry($event)"
+                             required pattern="(0[1-9]|1[0-2])/[0-9]{2}" #expiry="ngModel"
+                             placeholder="MM/YY" />
+                      @if (expiry.invalid && expiry.touched) {
+                        <p class="err">Use the format MM/YY.</p>
+                      }
+                    </div>
+                    <div>
+                      <label for="cvv">CVV</label>
+                      <input id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="off"
+                             [ngModel]="card.cvv" (ngModelChange)="onCvv($event)"
+                             required pattern="\d{3}" #cvv="ngModel" placeholder="123" />
+                      @if (cvv.invalid && cvv.touched) {
+                        <p class="err">Enter the 3 digit CVV.</p>
+                      }
+                    </div>
+                  </div>
+                </div>
+
+              } @else {
+
+                <div class="fields">
+                  <label for="upiId">UPI ID</label>
+                  <div class="upi-row">
+                    <input id="upiId" name="upiId" autocomplete="off"
+                           [ngModel]="upi.id" (ngModelChange)="onUpiChange($event)"
+                           required pattern="[A-Za-z0-9._\-]{2,}@[A-Za-z]{2,}" #upiId="ngModel"
+                           placeholder="name@bank" />
+                    <button class="btn plain" type="button"
+                            [disabled]="upiId.invalid || verifying() || upiVerified()"
+                            (click)="verifyUpi()">
+                      {{ verifying() ? 'Verifying...' : 'Verify' }}
+                    </button>
+                  </div>
+                  @if (upiId.invalid && upiId.touched) {
+                    <p class="err">Enter a valid UPI ID, for example name&#64;bank.</p>
+                  }
+                  @if (upiVerified()) {
+                    <p class="ok">Verified: Test User ({{ upi.id }})</p>
+                  } @else {
+                    <p class="hint">Verify the UPI ID before paying. This is a fake UPI, nothing is sent anywhere.</p>
+                  }
+                </div>
+
+              }
+
+              <button class="btn buy pay" type="submit"
+                      [disabled]="payForm.invalid || (method === 'upi' && !upiVerified())">
+                Pay {{ total() | currency: 'INR' : 'symbol' : '1.0-0' }}
+              </button>
+
+            </form>
+          </section>
+
+          <aside class="box summary">
+            <h2>Order summary</h2>
+            @for (line of cart.lines(); track line.productId) {
+              <div class="row">
+                <span>{{ line.qty }} x {{ line.product.name }}</span>
+                <span>{{ line.lineTotal | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+              </div>
+            }
+            <div class="row"><span>Items:</span><span>{{ cart.mrpTotal() | currency: 'INR' : 'symbol' : '1.0-0' }}</span></div>
+            <div class="row"><span>Discount:</span><span class="neg">-{{ cart.savings() | currency: 'INR' : 'symbol' : '1.0-0' }}</span></div>
+            <div class="row"><span>Delivery:</span><span>FREE</span></div>
+            <div class="row total">
+              <span>Order total:</span>
+              <span>{{ total() | currency: 'INR' : 'symbol' : '1.0-0' }}</span>
+            </div>
+            <p class="small">Estimated delivery {{ products.deliveryDate | date: 'EEEE, d MMMM' }}</p>
+          </aside>
+
+        </div>
+      }
+    }
+
+    @case ('processing') {
+      <div class="box center">
+        <div class="spinner"></div>
+        <h2>{{ processingText() }}</h2>
+        <p>Please do not refresh or close this page.</p>
+      </div>
+    }
+
+    @case ('accept') {
+      <div class="box gateway">
+        <p class="bank">Secure payment page &middot; demo</p>
+        <h1>Accept payment</h1>
+
+        @if (method === 'card') {
+          <p>Your bank is asking you to approve this payment on your {{ cardBrand }} card ending <strong>{{ last4 }}</strong>.</p>
+        } @else {
+          <p>A collect request was sent to <strong>{{ upi.id }}</strong>. Approve it in your UPI app to pay.</p>
+        }
+
+        <dl>
+          <dt>Merchant</dt><dd>Shopzy Retail Pvt. Ltd.</dd>
+          <dt>Amount</dt><dd><strong>{{ total() | currency: 'INR' : 'symbol' : '1.2-2' }}</strong></dd>
+          <dt>Reference</dt><dd>{{ reference() }}</dd>
+        </dl>
+
+        <div class="buttons">
+          <button class="btn buy" type="button" (click)="accept()">Accept Payment</button>
+          <button class="btn plain" type="button" (click)="decline()">Decline</button>
+        </div>
+      </div>
+    }
+
+    @case ('success') {
+      @if (order(); as o) {
+        <div class="box success">
+          <div class="tick">&#10003;</div>
+          <h1>Order placed successfully!</h1>
+          <p class="accepted">Payment accepted. Thank you for shopping with Shopzy.</p>
+
+          <dl>
+            <dt>Order ID</dt><dd>{{ o.id }}</dd>
+            <dt>Placed on</dt><dd>{{ o.date | date: 'd MMMM y, h:mm a' }}</dd>
+            <dt>Paid with</dt><dd>{{ o.paidWith }}</dd>
+            <dt>Amount paid</dt><dd><strong>{{ o.total | currency: 'INR' : 'symbol' : '1.0-0' }}</strong></dd>
+            <dt>Arriving</dt><dd>{{ products.deliveryDate | date: 'EEEE, d MMMM' }}</dd>
+          </dl>
+
+          <h3>Items in this order</h3>
+          <ul>
+            @for (line of o.lines; track line.productId) {
+              <li>{{ line.qty }} x {{ line.product.name }}</li>
+            }
+          </ul>
+
+          <a class="btn" routerLink="/products">Continue shopping</a>
+        </div>
+      }
+    }
+
+  }
+
+</div>

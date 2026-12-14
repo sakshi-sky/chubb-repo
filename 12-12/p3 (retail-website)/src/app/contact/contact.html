@@ -1,0 +1,94 @@
+<div class="container">
+
+  <h1 class="page-title">Contact Us</h1>
+
+  <div class="layout">
+
+    <section class="box info">
+      <h2>Get in touch</h2>
+
+      <div class="item">
+        <h3>Customer support</h3>
+        <p>1800 123 4567 (toll free)<br>Monday to Saturday, 9 am to 8 pm</p>
+      </div>
+
+      <div class="item">
+        <h3>Email</h3>
+        <p>support&#64;shopzy.example<br>We reply within one working day</p>
+      </div>
+
+      <div class="item">
+        <h3>Head office</h3>
+        <p>Shopzy Retail Pvt. Ltd.<br>4th Floor, Business Park, Baner Road<br>Pune 411045, Maharashtra</p>
+      </div>
+
+      <div class="item">
+        <h3>Returns</h3>
+        <p>Most items can be returned within 7 days of delivery. Write to us with your order ID and we will arrange a pickup.</p>
+      </div>
+    </section>
+
+    <section class="box formbox">
+      <h2>Send us a message</h2>
+
+      @if (sent()) {
+
+        <div class="thanks">
+          <h3>Thank you, your message has been sent</h3>
+          <p>Your reference number is <strong>{{ reference() }}</strong>. We will reply by email within one working day.</p>
+          <button class="btn" type="button" (click)="writeAnother()">Write another message</button>
+        </div>
+
+      } @else {
+
+        <form #contactForm="ngForm" (ngSubmit)="send(contactForm)" novalidate>
+
+          <label for="name">Your name</label>
+          <input id="name" type="text" name="name" [(ngModel)]="message.name"
+                 required minlength="3" #name="ngModel" />
+          @if (name.invalid && (name.touched || contactForm.submitted)) {
+            <p class="err">Enter your name (at least 3 characters).</p>
+          }
+
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" [(ngModel)]="message.email"
+                 required email #email="ngModel" />
+          @if (email.invalid && (email.touched || contactForm.submitted)) {
+            <p class="err">Enter a valid email address.</p>
+          }
+
+          <label for="phone">Mobile number <span class="opt">(optional)</span></label>
+          <input id="phone" type="tel" name="phone" [(ngModel)]="message.phone"
+                 pattern="[6-9][0-9]{9}" #phone="ngModel" placeholder="10 digit number" />
+          @if (phone.invalid && phone.touched) {
+            <p class="err">Enter a 10 digit mobile number starting with 6, 7, 8 or 9.</p>
+          }
+
+          <label for="subject">What is this about?</label>
+          <select id="subject" name="subject" [(ngModel)]="message.subject" required #subject="ngModel">
+            <option value="">Select a subject</option>
+            @for (s of subjects; track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
+          @if (subject.invalid && (subject.touched || contactForm.submitted)) {
+            <p class="err">Pick a subject.</p>
+          }
+
+          <label for="text">Message</label>
+          <textarea id="text" name="text" rows="5" [(ngModel)]="message.text"
+                    required minlength="10" #text="ngModel"></textarea>
+          @if (text.invalid && (text.touched || contactForm.submitted)) {
+            <p class="err">Tell us a little more (at least 10 characters).</p>
+          }
+
+          <button class="btn buy" type="submit">Submit</button>
+
+        </form>
+
+      }
+    </section>
+
+  </div>
+
+</div>

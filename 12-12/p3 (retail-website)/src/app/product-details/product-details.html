@@ -1,0 +1,114 @@
+<div class="container">
+
+  @if (product(); as p) {
+
+    <p class="crumbs">
+      <a routerLink="/products">Products</a> &rsaquo;
+      <a routerLink="/products" [queryParams]="{ category: p.category }">{{ products.categoryName(p.category) }}</a> &rsaquo;
+      {{ p.name }}
+    </p>
+
+    <section class="main">
+
+      <div class="gallery">
+        @if (p.images.length > 1) {
+          <div class="thumbs">
+            @for (img of p.images; track img; let i = $index) {
+              <button
+                type="button"
+                class="th"
+                [class.on]="i === imageIndex()"
+                [attr.aria-label]="'Photo ' + (i + 1)"
+                (mouseenter)="imageIndex.set(i)"
+                (click)="imageIndex.set(i)">
+                <img [src]="img" [alt]="p.name + ' photo ' + (i + 1)" />
+              </button>
+            }
+          </div>
+        }
+        <div class="big">
+          <img [src]="mainImage()" [alt]="p.name" />
+        </div>
+      </div>
+
+      <div class="about">
+        <h1>{{ p.name }}</h1>
+        @if (p.brand) {
+          <p class="brand">Brand: <a routerLink="/products" [queryParams]="{ q: p.brand }">{{ p.brand }}</a></p>
+        }
+        <app-rating [value]="p.rating" [reviews]="p.reviews" />
+
+        <hr />
+
+        <p class="deal"><span class="off cut">-{{ products.discount(p) }}%</span>
+          <span class="now">{{ p.price | currency: 'INR' : 'symbol' : '1.0-0' }}</span></p>
+        <p class="mrp">M.R.P.: {{ p.mrp | currency: 'INR' : 'symbol' : '1.0-0' }}</p>
+        <p class="tax">Inclusive of all taxes</p>
+
+        <hr />
+
+        <h3>About this item</h3>
+        <ul>
+          @for (h of p.highlights; track h) {
+            <li>{{ h }}</li>
+          }
+        </ul>
+        <p class="desc">{{ p.description }}</p>
+      </div>
+
+      <aside class="buy box">
+        <p class="now">{{ p.price | currency: 'INR' : 'symbol' : '1.0-0' }}</p>
+        <p class="delivery"><strong>FREE delivery</strong> {{ products.deliveryDate | date: 'EEEE, d MMMM' }}</p>
+
+        @switch (true) {
+          @case (p.stock === 0) {
+            <p class="stock out">Currently unavailable</p>
+          }
+          @case (p.stock < 10) {
+            <p class="stock low">Only {{ p.stock }} left in stock - order soon</p>
+          }
+          @default {
+            <p class="stock in">In stock</p>
+          }
+        }
+
+        @if (p.stock > 0) {
+          <label class="qty">
+            Quantity:
+            <select [value]="qty()" (change)="qty.set(+$any($event.target).value)">
+              @for (n of quantities(); track n) {
+                <option [value]="n" [selected]="n === qty()">{{ n }}</option>
+              }
+            </select>
+          </label>
+
+          <button class="btn wide" type="button" (click)="addToCart()">Add to Cart</button>
+          <button class="btn buy wide" type="button" (click)="buyNow()">Buy Now</button>
+        }
+
+        <p class="secure">Secure transaction. Ships from and sold by Shopzy.</p>
+      </aside>
+
+    </section>
+
+    @if (related().length > 0) {
+      <section class="strip">
+        <h2>Customers also viewed</h2>
+        <div class="row">
+          @for (r of related(); track r.id) {
+            <app-product-card [product]="r" (addToCart)="addRelated($event)" />
+          }
+        </div>
+      </section>
+    }
+
+  } @else {
+
+    <div class="box missing">
+      <h2>We could not find that product</h2>
+      <p>It may have been removed. <a routerLink="/products">Browse all products</a></p>
+    </div>
+
+  }
+
+</div>

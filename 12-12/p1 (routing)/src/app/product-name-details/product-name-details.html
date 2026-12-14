@@ -1,0 +1,29 @@
+@if (!productId) {
+
+    <h2>Product ID is missing</h2>
+
+} @else if (!product) {
+
+    <h2 style="color: red;">Invalid Product ID</h2>
+    <p>Product ID {{ productId }} does not exist.</p>
+
+} @else if (!productName) {
+
+    <h2>Product Name is missing</h2>
+
+} @else if (product.name !== productName) {
+
+    <h2 style="color: red;">Invalid Product Name</h2>
+
+} @else {
+
+    <h2>Product Details</h2>
+
+    <p>Product ID: {{ product.id }}</p>
+    <p>Product Name: {{ product.name }}</p>
+
+}
+
+<button (click)="goBack()">
+    Back to Products
+</button>

@@ -1,0 +1,37 @@
+<footer>
+  <button class="top" type="button" (click)="backToTop()">Back to top</button>
+
+  <div class="cols">
+    <div>
+      <h4>Get to Know Us</h4>
+      <a routerLink="/about">About Us</a>
+      <a routerLink="/contact">Contact Us</a>
+    </div>
+
+    <div>
+      <h4>Shop</h4>
+      @for (c of products.categories.slice(0, 5); track c.slug) {
+        <a routerLink="/products" [queryParams]="{ category: c.slug }">{{ c.name }}</a>
+      }
+    </div>
+
+    <div>
+      <h4>More to Shop</h4>
+      @for (c of products.categories.slice(5); track c.slug) {
+        <a routerLink="/products" [queryParams]="{ category: c.slug }">{{ c.name }}</a>
+      }
+    </div>
+
+    <div>
+      <h4>Help</h4>
+      <a routerLink="/cart">Your Cart</a>
+      <a routerLink="/contact">Returns and Refunds</a>
+      <a routerLink="/contact">Report an Issue</a>
+    </div>
+  </div>
+
+  <div class="base">
+    <span class="logo">shopzy<span>.in</span></span>
+    <p>&copy; {{ year }} Shopzy Retail. A practice project built with Angular.</p>
+  </div>
+</footer>

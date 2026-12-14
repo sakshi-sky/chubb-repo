@@ -1,0 +1,158 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.price-head {
+  text-align: right;
+  margin: 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #ddd;
+  color: #565959;
+  font-size: 13px;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 150px 1fr auto;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.pic {
+  display: block;
+  background: #fff;
+  height: 150px;
+}
+
+.pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.name {
+  color: #0f1111;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.name:hover {
+  color: #c7511f;
+}
+
+.detail p {
+  margin: 4px 0 0;
+}
+
+.stock {
+  color: #007600;
+  font-size: 12px;
+}
+
+.meta {
+  color: #565959;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.actions select {
+  border: 1px solid #d5d9d9;
+  background: #f0f2f2;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.link {
+  border: 0;
+  background: none;
+  color: #007185;
+  padding: 0;
+}
+
+.link:hover {
+  color: #c7511f;
+  text-decoration: underline;
+}
+
+.amount {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.amount strong {
+  font-size: 18px;
+}
+
+.subtotal-line {
+  text-align: right;
+  font-size: 18px;
+  margin: 14px 0 0;
+}
+
+.summary .free {
+  margin: 0 0 10px;
+  color: #067d62;
+  font-size: 13px;
+}
+
+.summary .sub {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.summary .save {
+  margin: 0 0 14px;
+  color: #565959;
+  font-size: 12px;
+}
+
+.wide {
+  display: block;
+}
+
+.empty {
+  margin-top: 24px;
+  padding: 30px;
+}
+
+.empty p {
+  margin: 8px 0 16px;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .line {
+    grid-template-columns: 100px 1fr;
+  }
+
+  .pic {
+    height: 100px;
+  }
+
+  .amount {
+    grid-column: 2;
+    text-align: left;
+  }
+}

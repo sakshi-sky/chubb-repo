@@ -1,0 +1,24 @@
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of products; track p.id) {
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ p.price | currency: 'INR' : 'symbol' : '1.0-0' }}</td>
+          <td>
+            <a class="btn" [routerLink]="['/products', p.id]">View Details</a>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

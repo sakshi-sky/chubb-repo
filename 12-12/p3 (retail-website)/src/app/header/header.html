@@ -1,0 +1,68 @@
+<header>
+  <div class="bar">
+    <a class="logo" routerLink="/">shopzy<span>.in</span></a>
+
+    <nav class="links">
+      <a routerLink="/" routerLinkActive="current" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/products" routerLinkActive="current" [routerLinkActiveOptions]="{ exact: false }">Products</a>
+      <a routerLink="/about" routerLinkActive="current">About Us</a>
+      <a routerLink="/contact" routerLinkActive="current">Contact Us</a>
+    </nav>
+
+    <form class="search" (ngSubmit)="search()" autocomplete="off">
+      <select name="category" aria-label="Search in category" [(ngModel)]="category">
+        <option value="all">All</option>
+        @for (c of products.categories; track c.slug) {
+          <option [value]="c.slug">{{ c.name }}</option>
+        }
+      </select>
+
+      <input
+        type="text"
+        name="q"
+        placeholder="Search Shopzy"
+        aria-label="Search"
+        [(ngModel)]="query"
+        (ngModelChange)="onType()"
+        (focus)="open.set(true)"
+        (blur)="open.set(false)"
+        (keydown)="onKey($event)" />
+
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#131921" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="M15.5 15.5 L21 21" />
+        </svg>
+      </button>
+
+      @if (open() && suggestions().length > 0) {
+        <ul class="suggest">
+          @for (s of suggestions(); track s; let i = $index) {
+            <li [class.hot]="i === active()" (mousedown)="pick(s)">{{ s }}</li>
+          }
+        </ul>
+      }
+    </form>
+
+    <a class="cart" routerLink="/cart">
+      <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 5 H8 L11 21 H25 L28 10 H9" />
+        <circle cx="13" cy="26" r="2" />
+        <circle cx="23" cy="26" r="2" />
+      </svg>
+      <span class="n">{{ cart.count() }}</span>
+      <span class="t">Cart</span>
+    </a>
+  </div>
+
+  @if (cart.lastAdded(); as added) {
+    <div class="added">
+      <span class="tick">&#10003;</span>
+      <div>
+        <strong>Added to Cart</strong>
+        <p>{{ added.name }}</p>
+        <a class="btn" routerLink="/cart">Go to Cart ({{ cart.count() }})</a>
+      </div>
+    </div>
+  }
+</header>

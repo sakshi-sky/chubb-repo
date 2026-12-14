@@ -1,0 +1,14 @@
+<h2>Product Details</h2>
+
+<p>Selected Product ID: {{ productId }}</p>
+
+@if (product) {
+  <p>Name: {{ product.name }}</p>
+  <p>Price: {{ product.price | currency: 'INR' : 'symbol' : '1.0-0' }}</p>
+} @else {
+  <p>No product found with this ID.</p>
+}
+
+<button (click)="goBack()">
+  Back to Products
+</button>

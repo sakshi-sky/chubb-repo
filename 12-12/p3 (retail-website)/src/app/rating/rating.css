@@ -1,0 +1,32 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.num {
+  color: #0f1111;
+}
+
+.stars {
+  position: relative;
+  display: inline-block;
+  color: #d5d9d9;
+  letter-spacing: 1px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.gold {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #ffa41c;
+}
+
+.count {
+  color: #007185;
+}

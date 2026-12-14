@@ -1,0 +1,94 @@
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #fff;
+  border-bottom: 1px solid #d5d9d9;
+  padding: 10px 16px;
+  margin: 0 -16px;
+}
+
+.count {
+  font-size: 14px;
+}
+
+.q {
+  color: #c45500;
+}
+
+.sort {
+  font-size: 13px;
+}
+
+.sort select {
+  border: 1px solid #d5d9d9;
+  background: #f0f2f2;
+  border-radius: 8px;
+  padding: 5px 8px;
+  margin-left: 4px;
+}
+
+.filter {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.title {
+  font-size: 21px;
+  margin: 16px 0 4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 28px 0 8px;
+}
+
+.pager button {
+  min-width: 38px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #d5d9d9;
+  border-radius: 6px;
+  background: #fff;
+  color: #0f1111;
+}
+
+.pager button:hover {
+  background: #f0f2f2;
+}
+
+.pager button.on {
+  border-color: #e77600;
+  box-shadow: 0 0 0 1px #e77600;
+  font-weight: 700;
+}
+
+.empty {
+  margin-top: 24px;
+}
+
+.empty h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.empty p {
+  margin: 6px 0;
+}
+
+.empty ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  columns: 3;
+}

@@ -1,0 +1,82 @@
+<h2>Employee Registration</h2>
+
+<form #empForm="ngForm" (ngSubmit)="registerEmployee()">
+
+    <label>Employee Name:</label>
+
+    <input type="text"
+           name="name"
+           [(ngModel)]="employee.name"
+           required
+           minlength="3"
+           #empName="ngModel">
+
+    @if (empName.invalid && empName.touched) {
+        <p style="color: red;">
+            Enter at least 3 characters.
+        </p>
+    }
+
+    <br><br>
+
+    <label>Email:</label>
+
+    <input type="email"
+           name="email"
+           [(ngModel)]="employee.email"
+           required
+           email
+           #empEmail="ngModel">
+
+    @if (empEmail.invalid && empEmail.touched) {
+        <p style="color: red;">
+            Enter a valid email address.
+        </p>
+    }
+
+    <br><br>
+
+    <label>Department:</label>
+
+    <select name="department"
+            [(ngModel)]="employee.department"
+            required>
+
+        <option value="">Select Department</option>
+        <option value="IT">IT</option>
+        <option value="HR">HR</option>
+        <option value="Finance">Finance</option>
+        <option value="Sales">Sales</option>
+
+    </select>
+
+    <br><br>
+
+    <label>Salary:</label>
+
+    <input type="number"
+           name="salary"
+           [(ngModel)]="employee.salary"
+           required
+           min="10000"
+           #empSalary="ngModel">
+
+    @if (empSalary.invalid && empSalary.touched) {
+        <p style="color: red;">
+            Salary must be at least 10000.
+        </p>
+    }
+
+    <br><br>
+
+    <button type="submit" [disabled]="empForm.invalid">
+        Register Employee
+    </button>
+
+</form>
+
+@if (submitted) {
+    <h3 style="color: green;">
+        Employee form submitted successfully!
+    </h3>
+}

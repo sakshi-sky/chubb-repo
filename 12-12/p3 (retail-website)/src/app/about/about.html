@@ -1,0 +1,114 @@
+<section class="hero">
+  <div class="inner">
+    <div class="text">
+      <p class="kicker">About us</p>
+      <h1>We make everyday shopping simple</h1>
+      <p class="lead">
+        Shopzy Retail is an online store for phones, computers, watches, fashion, beauty and
+        things for the home. We started with one idea: buying online should feel as easy as
+        walking into a good shop.
+      </p>
+      <a class="btn buy" routerLink="/products">Start shopping</a>
+      <a class="btn plain" routerLink="/contact">Contact us</a>
+    </div>
+
+    <div class="mosaic">
+      @for (p of heroPhotos; track p.id) {
+        <div class="cell"><img [src]="p.images[0]" [alt]="p.name" /></div>
+      }
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <section class="facts">
+    @for (f of facts; track f.label) {
+      <div class="fact">
+        <strong>{{ f.value }}</strong>
+        <span>{{ f.label }}</span>
+      </div>
+    }
+  </section>
+
+  <section class="who box">
+    <div class="copy">
+      <h2>Who we are</h2>
+      <p>
+        Shopzy Retail Pvt. Ltd. is a retail company based in Pune, Maharashtra. We began in
+        2019 as a two person team selling phone accessories, and today we look after nine
+        product categories and ship to most pin codes in India.
+      </p>
+      <p>
+        Our team picks every product, writes the descriptions ourselves and keeps the prices
+        fair. You can search for what you need, compare, pay with a card or UPI and expect the
+        parcel in about three days. If something is not right, our customer care team replies
+        within one working day.
+      </p>
+      <p class="note">Shopzy is a fictional company created for a training project.</p>
+    </div>
+
+    <div class="photos">
+      @for (p of storyPhotos; track p.id) {
+        <div class="ph"><img [src]="p.images[0]" [alt]="p.name" /></div>
+      }
+    </div>
+  </section>
+
+  <section class="pillars">
+    @for (x of pillars; track x.title) {
+      <article class="box">
+        <h3>{{ x.title }}</h3>
+        <p>{{ x.text }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="box">
+    <h2>Our journey</h2>
+    <ol class="miles">
+      @for (m of milestones; track m.year) {
+        <li>
+          <span class="year">{{ m.year }}</span>
+          <div>
+            <h3>{{ m.title }}</h3>
+            <p>{{ m.text }}</p>
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="box">
+    <h2>How we work</h2>
+    <div class="steps">
+      @for (s of steps; track s.title; let i = $index) {
+        <div class="step">
+          <span class="num">{{ i + 1 }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>The people behind Shopzy</h2>
+    <div class="team">
+      @for (t of team; track t.name) {
+        <article class="person">
+          <span class="avatar">{{ initials(t.name) }}</span>
+          <h3>{{ t.name }}</h3>
+          <p class="role">{{ t.role }}</p>
+          <p>{{ t.about }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="box cta">
+    <p>Have a question about an order, or want to sell with us?</p>
+    <a class="btn" routerLink="/contact">Contact Us</a>
+  </section>
+
+</div>

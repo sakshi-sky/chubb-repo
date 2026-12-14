@@ -1,0 +1,73 @@
+<div class="container">
+
+  <div class="top">
+    <div class="count">
+      @if (results().length > 0) {
+        <span>{{ from() }}-{{ to() }} of {{ results().length }} {{ results().length === 1 ? 'result' : 'results' }}</span>
+        @if (q()) {
+          <span> for </span><strong class="q">"{{ q() }}"</strong>
+        } @else if (category() !== 'all') {
+          <span> in </span><strong class="q">{{ categoryName() }}</strong>
+        }
+      } @else {
+        <span>No results</span>
+      }
+    </div>
+
+    <label class="sort">
+      Sort by:
+      <select [value]="sort()" (change)="changeSort($any($event.target).value)">
+        @for (s of sorts; track s.value) {
+          <option [value]="s.value" [selected]="s.value === sort()">{{ s.label }}</option>
+        }
+      </select>
+    </label>
+  </div>
+
+  @if (category() !== 'all' && q()) {
+    <p class="filter">
+      Showing results in <strong>{{ categoryName() }}</strong>.
+      <a routerLink="/products" [queryParams]="{ q: q() }">Search all categories</a>
+    </p>
+  }
+
+  @if (results().length > 0) {
+
+    <h1 class="title">Results</h1>
+
+    <div class="grid">
+      @for (p of pageItems(); track p.id) {
+        <app-product-card [product]="p" (addToCart)="addToCart($event)" />
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <nav class="pager" aria-label="Pagination">
+        @if (currentPage() > 1) {
+          <button type="button" (click)="goToPage(currentPage() - 1)">Previous</button>
+        }
+        @for (n of pageNumbers(); track n) {
+          <button type="button" [class.on]="n === currentPage()" (click)="goToPage(n)">{{ n }}</button>
+        }
+        @if (currentPage() < totalPages()) {
+          <button type="button" (click)="goToPage(currentPage() + 1)">Next</button>
+        }
+      </nav>
+    }
+
+  } @else {
+
+    <div class="box empty">
+      <h2>No results for "{{ q() }}"</h2>
+      <p>Check the spelling or try more general words, for example "phone", "shoes" or "watch".</p>
+      <p>Or browse a category:</p>
+      <ul>
+        @for (c of categories; track c.slug) {
+          <li><a routerLink="/products" [queryParams]="{ category: c.slug }">{{ c.name }}</a></li>
+        }
+      </ul>
+    </div>
+
+  }
+
+</div>

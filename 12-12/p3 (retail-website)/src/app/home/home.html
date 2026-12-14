@@ -1,0 +1,84 @@
+<section class="hero" [style.background]="slides[current()].bg">
+  @for (s of slides; track s.heading; let i = $index) {
+    @if (i === current()) {
+      <div class="slide" [style.color]="s.ink">
+        <div class="text">
+          <h1>{{ s.heading }}</h1>
+          <p>{{ s.text }}</p>
+          <a class="btn buy" routerLink="/products" [queryParams]="{ category: s.category }">Shop now</a>
+        </div>
+        <div class="art">
+          <img [src]="slideImage(s)" [alt]="s.heading" />
+        </div>
+      </div>
+    }
+  }
+
+  <div class="dots">
+    @for (s of slides; track s.heading; let i = $index) {
+      <button type="button" [class.on]="i === current()" [attr.aria-label]="'Show banner ' + (i + 1)" (click)="go(i)"></button>
+    }
+  </div>
+</section>
+
+<div class="container pull">
+
+  <section class="cards">
+    @for (card of topCards; track card.category) {
+      <article class="card">
+        <h2>{{ card.title }}</h2>
+        <div class="grid">
+          @for (item of card.items; track item.id) {
+            <a [routerLink]="['/products', item.id]">
+              <span class="tile"><img [src]="item.thumbnail" [alt]="item.name" loading="lazy" /></span>
+              <span class="cap">{{ item.name }}</span>
+            </a>
+          }
+        </div>
+        <a class="more" routerLink="/products" [queryParams]="{ category: card.category }">See all</a>
+      </article>
+    }
+  </section>
+
+  <section class="strip">
+    <div class="head">
+      <h2>Today's top deals</h2>
+      <a routerLink="/products">See all products</a>
+    </div>
+    <div class="row">
+      @for (p of deals; track p.id) {
+        <app-product-card [product]="p" (addToCart)="addToCart($event)" />
+      }
+    </div>
+  </section>
+
+  <section class="cards">
+    @for (card of moreCards; track card.category) {
+      <article class="card">
+        <h2>{{ card.title }}</h2>
+        <div class="grid">
+          @for (item of card.items; track item.id) {
+            <a [routerLink]="['/products', item.id]">
+              <span class="tile"><img [src]="item.thumbnail" [alt]="item.name" loading="lazy" /></span>
+              <span class="cap">{{ item.name }}</span>
+            </a>
+          }
+        </div>
+        <a class="more" routerLink="/products" [queryParams]="{ category: card.category }">See all</a>
+      </article>
+    }
+  </section>
+
+  <section class="strip">
+    <div class="head">
+      <h2>Best sellers</h2>
+      <a routerLink="/products">See more</a>
+    </div>
+    <div class="row">
+      @for (p of bestSellers; track p.id) {
+        <app-product-card [product]="p" (addToCart)="addToCart($event)" />
+      }
+    </div>
+  </section>
+
+</div>

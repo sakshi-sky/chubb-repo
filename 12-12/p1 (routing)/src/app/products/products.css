@@ -1,0 +1,41 @@
+.card {
+  background: #fff;
+  color: #111;
+  padding: 16px 28px 24px;
+  max-width: 640px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th, td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  font-weight: 600;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.btn:hover {
+  background: #f2f2f2;
+}

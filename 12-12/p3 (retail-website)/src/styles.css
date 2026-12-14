@@ -1,0 +1,104 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  color: #0f1111;
+  background: #eaeded;
+}
+
+a {
+  color: #007185;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #c7511f;
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-weight: 700;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: 13px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.box {
+  background: #fff;
+  border: 1px solid #d5d9d9;
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.btn {
+  display: inline-block;
+  border: 1px solid #fcd200;
+  background: #ffd814;
+  color: #0f1111;
+  border-radius: 20px;
+  padding: 7px 16px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.btn:hover {
+  background: #f7ca00;
+  color: #0f1111;
+  text-decoration: none;
+}
+
+.btn.buy {
+  border-color: #ff8f00;
+  background: #ffa41c;
+}
+
+.btn.buy:hover {
+  background: #fa8900;
+}
+
+.btn.plain {
+  border-color: #d5d9d9;
+  background: #fff;
+}
+
+.btn.plain:hover {
+  background: #f7fafa;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mrp {
+  color: #565959;
+  text-decoration: line-through;
+  font-size: 12px;
+}
+
+.off {
+  color: #cc0c39;
+  font-size: 12px;
+}
+
+.page-title {
+  font-size: 24px;
+  margin: 20px 0 14px;
+}
