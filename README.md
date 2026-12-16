@@ -10,7 +10,7 @@ It is meant to keep daily updates of the .Net FSD track sessions along with docu
 | 08-12 | MS SQL + MongoDB Concepts w CRUD, CTEs and Normalization Practice |
 | 09-12 | SOLID Principlles, SDLC, Agile, Scrum, and Design Patterns |
 | 10-12 | JavaScript and Angular Basics, async vs sync, fetch API w REST |
-| 11-12 | Angular components, data and event binding, control flow, fetch API in Angular, services and dependency injection (inject), routing |
+| 11-12 | Angular components, data and event binding, control flow, fetch API in Angular, services and dependency injection, routing |
 | 12-12 | Routing with parameters, template-driven forms, mini website project, Angular with no API calls |
 | 14-12 | Control flow practice, and reactive froms practice via mini projects |
 
