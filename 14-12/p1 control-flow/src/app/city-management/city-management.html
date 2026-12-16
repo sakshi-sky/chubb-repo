@@ -1,0 +1,29 @@
+<h2>Exercise 5: City Management</h2>
+
+<button (click)="toggle()">{{ showCities ? 'Hide' : 'Show' }} Cities</button>
+<button (click)="clearAll()">Clear All</button>
+
+@if (showCities) {
+  <table>
+    <thead>
+      <tr>
+        <th>S.No</th>
+        <th>City</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (city of cities; track city; let i = $index) {
+        <tr>
+          <td>{{ i + 1 }}</td>
+          <td>{{ city }}</td>
+          <td><button (click)="deleteCity(i)">Delete</button></td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3">No cities available</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

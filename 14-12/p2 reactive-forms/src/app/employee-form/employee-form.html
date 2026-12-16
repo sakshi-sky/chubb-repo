@@ -1,0 +1,88 @@
+<h2>Employee Registration - Reactive Form</h2>
+
+<form [formGroup]="employeeForm"
+      (ngSubmit)="registerEmployee()">
+
+    <label>Employee Name:</label>
+
+    <input type="text" formControlName="name">
+
+    @if (employeeForm.controls.name.invalid &&
+         employeeForm.controls.name.touched) {
+
+        <p style="color: red;">
+            Enter at least 3 characters.
+        </p>
+
+    }
+
+    <br><br>
+
+    <label>Email:</label>
+
+    <input type="email" formControlName="email">
+
+    @if (employeeForm.controls.email.invalid &&
+         employeeForm.controls.email.touched) {
+
+        <p style="color: red;">
+            Enter a valid email address.
+        </p>
+
+    }
+
+    <br><br>
+
+    <label>Department:</label>
+
+    <select formControlName="department">
+        <option value="">Select Department</option>
+        <option value="IT">IT</option>
+        <option value="HR">HR</option>
+        <option value="Finance">Finance</option>
+        <option value="Sales">Sales</option>
+    </select>
+
+    <br><br>
+
+    <label>Salary:</label>
+
+    <input type="number" formControlName="salary">
+
+    @if (employeeForm.controls.salary.invalid &&
+         employeeForm.controls.salary.touched) {
+
+        <p style="color: red;">
+            Salary must be at least 10000.
+        </p>
+
+    }
+
+    <br><br>
+
+    <button type="submit"
+            [disabled]="employeeForm.invalid">
+        Register Employee
+    </button>
+
+    <button type="button" (click)="resetForm()">
+        Reset
+    </button>
+
+</form>
+
+@if (submitted) {
+    <h3 style="color: green;">
+        Employee registered successfully!
+    </h3>
+}
+
+<hr>
+
+<h3>Live Form Data</h3>
+
+<pre>{{ employeeForm.value | json }}</pre>
+
+<p>Form Status: {{ employeeForm.status }}</p>
+
+<p>Form Valid: {{ employeeForm.valid }}</p>

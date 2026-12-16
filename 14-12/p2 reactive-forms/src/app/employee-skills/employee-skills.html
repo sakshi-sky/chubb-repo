@@ -1,0 +1,68 @@
+<h2>Employee Skills - FormArray</h2>
+
+<form [formGroup]="employeeForm" (ngSubmit)="submitForm()">
+
+    <label>Employee Name:</label>
+
+    <input type="text" formControlName="name">
+
+    @if (employeeForm.controls.name.invalid &&
+         employeeForm.controls.name.touched) {
+
+        <p style="color: red;">
+            Name is required.
+        </p>
+
+    }
+
+    <br><br>
+
+    <h3>Skills</h3>
+
+    <div formArrayName="skills">
+
+        @for (skill of skills.controls; track skill; let i = $index) {
+
+            <div>
+                <label>Skill {{ i + 1 }}:</label>
+
+                <input type="text" [formControlName]="i">
+
+                <button type="button"
+                        (click)="removeSkill(i)"
+                        [disabled]="skills.length === 1">
+                    Remove
+                </button>
+
+                @if (skill.invalid && skill.touched) {
+                    <span style="color: red;">
+                        Skill is required.
+                    </span>
+                }
+            </div>
+
+            <br>
+
+        }
+
+    </div>
+
+    <button type="button" (click)="addSkill()">
+        Add Skill
+    </button>
+
+    <br><br>
+
+    <button type="submit" [disabled]="employeeForm.invalid">
+        Submit
+    </button>
+
+</form>
+
+<hr>
+
+<h3>Live Form Data</h3>
+
+<pre>{{ employeeForm.value | json }}</pre>
+
+<p>Form Valid: {{ employeeForm.valid }}</p>

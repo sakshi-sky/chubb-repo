@@ -1,0 +1,8 @@
+button {
+  margin-right: 6px;
+}
+
+.active {
+  background: #1976d2;
+  color: white;
+}

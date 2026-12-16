@@ -1,0 +1,79 @@
+<div class="card">
+  <div class="title">Employee Work Experience</div>
+
+  <form [formGroup]="experienceForm" (ngSubmit)="submitForm()">
+
+    <label for="employeeName">Employee Name</label>
+    <input id="employeeName" type="text" formControlName="employeeName">
+    @if (experienceForm.controls.employeeName.invalid && experienceForm.controls.employeeName.touched) {
+      <small>Employee name is required.</small>
+    }
+
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email">
+    @if (experienceForm.controls.email.invalid && experienceForm.controls.email.touched) {
+      <small>Enter a valid email address.</small>
+    }
+
+    <div formArrayName="experiences">
+      @for (item of experiences.controls; track item; let i = $index) {
+        <div class="experience" [formGroupName]="i">
+          <div class="head">
+            <strong>Experience {{ i + 1 }}</strong>
+            <button type="button" class="remove" (click)="removeExperience(i)">Remove</button>
+          </div>
+
+          <label>Company Name
+            <input type="text" formControlName="company">
+          </label>
+          @if (item.controls.company.invalid && item.controls.company.touched) {
+            <small>Company name is required.</small>
+          }
+
+          <label>Designation
+            <input type="text" formControlName="designation">
+          </label>
+          @if (item.controls.designation.invalid && item.controls.designation.touched) {
+            <small>Designation is required.</small>
+          }
+
+          <div class="row">
+            <div>
+              <label>Years of Experience
+                <input type="number" formControlName="years">
+              </label>
+              @if (item.controls.years.invalid && item.controls.years.touched) {
+                <small>Enter years of experience.</small>
+              }
+            </div>
+            <div>
+              <label>Previous Salary
+                <input type="number" formControlName="salary">
+              </label>
+              @if (item.controls.salary.invalid && item.controls.salary.touched) {
+                <small>Enter previous salary.</small>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <button type="button" class="add" (click)="addExperience()">+ Add Experience</button>
+
+    <div class="total">
+      <span>Total Companies</span>
+      <strong>{{ experiences.length }}</strong>
+    </div>
+    <div class="total">
+      <span>Total Experience</span>
+      <strong>{{ totalExperience }} Years</strong>
+    </div>
+
+    <button type="submit" class="submit">Submit</button>
+
+    @if (submitted) {
+      <p class="success">Work experience submitted successfully!</p>
+    }
+  </form>
+</div>

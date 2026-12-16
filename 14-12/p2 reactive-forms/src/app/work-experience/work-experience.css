@@ -1,0 +1,119 @@
+.card {
+  max-width: 640px;
+  margin: 20px auto;
+  background: #f8f9fb;
+  border: 1px solid #dde1e8;
+  border-radius: 10px;
+  overflow: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  color: #333;
+}
+
+.title {
+  background: #253a85;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 16px 12px;
+}
+
+form {
+  padding: 12px;
+}
+
+label {
+  display: block;
+  color: #555;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 8px;
+  padding: 12px 10px;
+  border: 1px solid #dde1e8;
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  color: #222;
+}
+
+.experience {
+  background: #fff;
+  border: 1px solid #dde1e8;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 14px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.remove {
+  border: none;
+  background: none;
+  color: #d32f2f;
+  padding: 0;
+}
+
+.add {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dde1e8;
+  border-radius: 6px;
+  background: #f8f9fb;
+  color: #253a85;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.total:first-of-type {
+  border-top: 1px solid #dde1e8;
+}
+
+.submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #253a85;
+  color: #fff;
+  font-weight: 600;
+}
+
+small {
+  display: block;
+  color: #d32f2f;
+  margin-bottom: 8px;
+}
+
+.success {
+  color: green;
+  text-align: center;
+}

@@ -1,0 +1,75 @@
+<div class="card">
+
+    <div class="card-header">Customer Address Management</div>
+
+    <form [formGroup]="customerForm" (ngSubmit)="submitForm()" class="card-body">
+
+        <label>Customer Name</label>
+        <input type="text" class="pill" formControlName="name">
+
+        @if (customerForm.controls.name.invalid && customerForm.controls.name.touched) {
+            <p class="error">Name is required (at least 3 letters).</p>
+        }
+
+        <label>Mobile Number</label>
+        <input type="text" class="pill" formControlName="mobile" placeholder="10-digit mobile number">
+
+        @if (customerForm.controls.mobile.invalid && customerForm.controls.mobile.touched) {
+            <p class="error">Enter a valid 10-digit mobile number.</p>
+        }
+
+        <hr>
+
+        <h3>Customer Addresses</h3>
+
+        <div formArrayName="addresses">
+
+            @for (address of addresses.controls; track address; let i = $index) {
+
+                <div class="address-box">
+                    <div class="address-top">
+                        <strong>Address {{ i + 1 }}</strong>
+                        <button type="button" class="btn-remove" (click)="removeAddress(i)">
+                            🗑 Remove
+                        </button>
+                    </div>
+
+                    <textarea [formControlName]="i" rows="2" placeholder="Enter address"></textarea>
+
+                    @if (address.invalid && address.touched) {
+                        <p class="error">Address is required.</p>
+                    }
+                </div>
+
+            } @empty {
+                <p class="empty">No addresses added.</p>
+            }
+
+        </div>
+
+        <div class="actions">
+            <button type="button" class="btn-add" (click)="addAddress()"
+                    [disabled]="addresses.length >= maxAddresses">
+                + Add Address
+            </button>
+            <button type="button" class="btn-clear" (click)="clearAll()"
+                    [disabled]="addresses.length === 0">
+                Clear All
+            </button>
+        </div>
+
+        <p class="total">Total Addresses: {{ addresses.length }} / {{ maxAddresses }}</p>
+
+        <button type="submit" class="btn-submit" [disabled]="customerForm.invalid">
+            Submit
+        </button>
+
+    </form>
+
+</div>
+
+<h3>Live Form Data</h3>
+
+<pre>{{ customerForm.value | json }}</pre>
+
+<p>Form Valid: {{ customerForm.valid }}</p>

@@ -1,0 +1,85 @@
+<h2>Purchase Order</h2>
+
+<form [formGroup]="orderForm" (ngSubmit)="submitOrder()">
+
+    <label>Customer Name:</label>
+
+    <input type="text" formControlName="customerName">
+
+    @if (orderForm.controls.customerName.invalid &&
+         orderForm.controls.customerName.touched) {
+
+        <p style="color: red;">
+            Customer name is required.
+        </p>
+
+    }
+
+    <br><br>
+
+    <h3>Products</h3>
+
+    <div formArrayName="products">
+
+        @for (product of products.controls; track product; let i = $index) {
+
+            <div [formGroupName]="i">
+
+                <label>Product Name:</label>
+                <input type="text" formControlName="name">
+
+                <label>Price:</label>
+                <input type="number" formControlName="price">
+
+                <label>Quantity:</label>
+                <input type="number" formControlName="quantity">
+
+                <button type="button" (click)="removeProduct(i)">
+                    Remove
+                </button>
+
+                @if (product.controls.name.invalid &&
+                     product.controls.name.touched) {
+                    <p style="color: red;">Product name is required.</p>
+                }
+
+                @if (product.controls.price.invalid &&
+                     product.controls.price.touched) {
+                    <p style="color: red;">Price must be at least 1.</p>
+                }
+
+                @if (product.controls.quantity.invalid &&
+                     product.controls.quantity.touched) {
+                    <p style="color: red;">Quantity must be at least 1.</p>
+                }
+
+            </div>
+
+            <br>
+
+        } @empty {
+            <p>No products added.</p>
+        }
+
+    </div>
+
+    <button type="button" (click)="addProduct()">
+        Add Product
+    </button>
+
+    <h3>Total Amount: {{ totalAmount }}</h3>
+
+    <button type="submit"
+            [disabled]="orderForm.invalid || products.length === 0">
+        Submit Order
+    </button>
+
+</form>
+
+<hr>
+
+<h3>Live Form Data</h3>
+
+<pre>{{ orderForm.value | json }}</pre>
+
+<p>Form Valid: {{ orderForm.valid }}</p>

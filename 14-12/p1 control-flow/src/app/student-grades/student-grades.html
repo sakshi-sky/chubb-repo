@@ -1,0 +1,45 @@
+<h2>Exercise 2: Student Grades</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Marks</th>
+      <th>Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (student of students; track student.name) {
+      <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.marks }}</td>
+        <td>
+          @if (student.marks >= 90) {
+            A+
+          } @else if (student.marks >= 75) {
+            A
+          } @else if (student.marks >= 60) {
+            B
+          } @else if (student.marks >= 35) {
+            C
+          } @else {
+            Fail
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<table class="key">
+  <thead>
+    <tr><th>Marks</th><th>Grade</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>90 and above</td><td>A+</td></tr>
+    <tr><td>75–89</td><td>A</td></tr>
+    <tr><td>60–74</td><td>B</td></tr>
+    <tr><td>35–59</td><td>C</td></tr>
+    <tr><td>Below 35</td><td>Fail</td></tr>
+  </tbody>
+</table>
