@@ -4,8 +4,8 @@ It is meant to keep daily updates of the .Net FSD track sessions along with docu
 
 ## Date-wise Session Summary
 
-| Date | Topics Covered |
-|------|----------------|
+| Date  | Topics Covered |
+|-------|----------------|
 | 07-12 | Git/GitHub + Database queries (hands-on) and RDBMS concepts |
 | 08-12 | MS SQL + MongoDB Concepts w CRUD, CTEs and Normalization Practice |
 | 09-12 | SOLID Principlles, SDLC, Agile, Scrum, and Design Patterns |
