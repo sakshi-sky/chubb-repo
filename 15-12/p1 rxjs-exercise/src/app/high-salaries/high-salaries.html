@@ -1,0 +1,21 @@
+<h2>Exercise 2: Salaries greater than ₹50,000 (filter)</h2>
+
+<p>Employees: @for (e of employees; track e.name) { {{ e.name }} (₹{{ e.salary.toLocaleString('en-IN') }}){{ $last ? '' : ', ' }} }</p>
+
+<button (click)="startObservable()">
+    Start Observable
+</button>
+
+<button (click)="stopObservable()">
+    Stop Observable
+</button>
+
+<p>Status: {{ status() }}</p>
+
+<ul>
+    @for (item of results(); track $index) {
+        <li>{{ item }}</li>
+    } @empty {
+        <li>No values yet</li>
+    }
+</ul>

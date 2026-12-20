@@ -1,0 +1,13 @@
+<h1>Shopping Portal</h1>
+
+<app-products></app-products>
+
+<hr>
+
+<button (click)="toggleCart()">Show / Hide Cart</button>
+
+@if (showCart()) {
+
+  <app-cart></app-cart>
+
+}

@@ -1,0 +1,26 @@
+<h1>Policy Details</h1>
+
+<p>Policy ID: {{ policyId }}</p>
+
+<h3>{{ getPolicyName() }}</h3>
+
+@if (policyId === '101') {
+
+  <p>Provides financial protection to your family.</p>
+
+}
+@else if (policyId === '102') {
+
+  <p>Covers medical and hospitalization expenses.</p>
+
+}
+@else if (policyId === '103') {
+
+  <p>Provides protection against vehicle damage.</p>
+
+}
+@else {
+
+  <p>Invalid Policy ID.</p>
+
+}

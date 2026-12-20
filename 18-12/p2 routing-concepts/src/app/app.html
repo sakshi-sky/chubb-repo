@@ -1,0 +1,24 @@
+<h1>Company Portal</h1>
+
+<nav>
+  <a routerLink="/">Home</a> |
+  <a routerLink="/employees" [queryParams]="{ department: 'IT' }">IT Employees</a> |
+  <a routerLink="/employees" [queryParams]="{ department: 'HR' }">HR Employees</a> |
+  <a routerLink="/company">Company</a> |
+  <a routerLink="/payroll">Payroll</a> |
+  <a routerLink="/reports">Reports</a> |
+
+  @if (auth.isLoggedIn()) {
+    <button (click)="logout()">Logout</button>
+  } @else {
+    <a routerLink="/login">Login</a>
+  }
+</nav>
+
+@if (loading()) {
+  <p><em>Loading...</em></p>
+}
+
+<hr />
+
+<router-outlet />

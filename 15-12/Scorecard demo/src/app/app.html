@@ -1,0 +1,66 @@
+
+<div class="container">
+
+  <div class="score-card">
+
+    <h2>Live Cricket Score</h2>
+
+    <h1>{{ (scoreService.score$ | async) }}</h1>
+
+    <p>Total Runs</p>
+
+    <div class="run-buttons">
+      <button (click)="addRuns(1)">+1</button>
+      <button (click)="addRuns(4)">+4</button>
+      <button (click)="addRuns(6)">+6</button>
+    </div>
+
+    <button class="reset" (click)="resetScore()">
+      Reset Score
+    </button>
+
+  </div>
+
+
+  <div class="subscribers">
+
+    <!-- Subscriber 1 -->
+    <div class="subscriber-card">
+
+      <h3>Subscriber 1</h3>
+
+      <h2>
+        {{ subscriber1Score !== null ? subscriber1Score : '—' }}
+      </h2>
+
+      @if (sub1) {
+        <button (click)="unsubscribe1()">Unsubscribe</button>
+      }
+      @else {
+        <button (click)="subscribe1()">Subscribe</button>
+      }
+
+    </div>
+
+
+    <!-- Subscriber 2 -->
+    <div class="subscriber-card">
+
+      <h3>Subscriber 2</h3>
+
+      <h2>
+        {{ subscriber2Score !== null ? subscriber2Score : '—' }}
+      </h2>
+
+      @if (sub2) {
+        <button (click)="unsubscribe2()">Unsubscribe</button>
+      }
+      @else {
+        <button (click)="subscribe2()">Subscribe</button>
+      }
+
+    </div>
+
+  </div>
+
+</div>

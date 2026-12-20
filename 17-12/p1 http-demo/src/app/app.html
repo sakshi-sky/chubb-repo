@@ -1,0 +1,46 @@
+<h1>Angular RxJS Demo</h1>
+
+<app-user-search />
+
+<hr />
+
+<h2>LifeCycle Events</h2>
+
+<button (click)="show.set(!show())">Toggle (create / destroy)</button>
+<button (click)="message.set(message() + '!')">Change input</button>
+
+@if (show()) {
+  <app-lifecycle [message]="message()" />
+}
+
+<hr />
+
+<h1>Lifecycle Hooks Demonstration</h1>
+
+<button (click)="showComponent()">Create Component</button>
+<button (click)="increaseSalary()">Increase Salary</button>
+<button (click)="hideComponent()">Destroy Component</button>
+
+@if (showEmployee()) {
+  <app-employee [salary]="salary()" />
+}
+
+<hr />
+
+<app-pipes-demo />
+
+<hr />
+
+<app-customer />
+
+<hr />
+
+<app-pipe-exercises />
+
+<hr />
+
+<app-directive-demo />
+
+<hr />
+
+<app-content-projection />

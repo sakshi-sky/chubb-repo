@@ -1,0 +1,106 @@
+
+<div class="container">
+
+  <h1>Post Management System</h1>
+
+  <!-- Search Post -->
+  <div class="section">
+    <h2>Search Post By ID</h2>
+
+    <div class="search-box">
+      <input
+        type="number"
+        placeholder="Enter Post ID"
+        [(ngModel)]="postId">
+
+      <button (click)="getPostById()">Search</button>
+    </div>
+  </div>
+
+  <!-- Create / Update Post -->
+  <div class="section">
+
+    <h2>{{ isEdit ? 'Update Post' : 'Create New Post' }}</h2>
+
+    <label>Title</label>
+
+    <input
+      type="text"
+      placeholder="Enter post title"
+      [(ngModel)]="title">
+
+    <label>Body</label>
+
+    <textarea
+      rows="4"
+      placeholder="Enter post body"
+      [(ngModel)]="body">
+    </textarea>
+
+    <div class="buttons">
+
+      @if (!isEdit) {
+        <button (click)="createPost()">Create Post</button>
+      }
+
+      @if (isEdit) {
+        <button (click)="updatePost()">Update Post</button>
+        <button class="cancel" (click)="clearForm()">Cancel</button>
+      }
+
+    </div>
+
+  </div>
+
+  <!-- Messages -->
+  @if (message()) {
+    <p class="success">{{ message() }}</p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <!-- All Posts -->
+  <div class="section">
+
+    <div class="heading">
+      <h2>All Posts</h2>
+      <button (click)="getAllPosts()">Refresh Posts</button>
+    </div>
+
+    <div class="post-list">
+
+      @for (post of posts(); track post.id) {
+
+        <div class="post-card">
+
+          <h3>{{ post.id }}. {{ post.title }}</h3>
+
+          <p>{{ post.body }}</p>
+
+          <div class="buttons">
+
+            <button (click)="editPost(post)">Edit</button>
+
+            <button
+              class="delete"
+              (click)="deletePost(post.id)">
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+      @empty {
+        <p>No posts available.</p>
+      }
+
+    </div>
+
+  </div>
+
+</div>

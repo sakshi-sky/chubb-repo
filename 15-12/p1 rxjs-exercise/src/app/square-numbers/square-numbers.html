@@ -1,0 +1,21 @@
+<h2>Exercise 1: Square of five numbers (of + map)</h2>
+
+<p>Numbers: {{ numbers.join(', ') }}</p>
+
+<button (click)="startObservable()">
+    Start Observable
+</button>
+
+<button (click)="stopObservable()">
+    Stop Observable
+</button>
+
+<p>Status: {{ status() }}</p>
+
+<ul>
+    @for (item of results(); track $index) {
+        <li>{{ item }}</li>
+    } @empty {
+        <li>No values yet</li>
+    }
+</ul>

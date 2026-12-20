@@ -1,0 +1,7 @@
+<h3>Profile</h3>
+
+@if (user(); as u) {
+  <p>Name: {{ u.firstName }} {{ u.lastName }}</p>
+  <p>Username: {{ u.username }}</p>
+  <p>Email: {{ u.email }}</p>
+}

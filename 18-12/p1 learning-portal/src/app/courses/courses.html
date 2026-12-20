@@ -1,0 +1,39 @@
+<h2>Available Courses</h2>
+
+<nav>
+  <a routerLink="/courses">All</a> |
+  <a routerLink="/courses" [queryParams]="{ category: 'Development' }">Development</a> |
+  <a routerLink="/courses" [queryParams]="{ category: 'Cloud' }">Cloud</a> |
+  <a routerLink="/courses" [queryParams]="{ category: 'Database' }">Database</a>
+</nav>
+
+<p>Selected category: {{ category() }}</p>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Course</th>
+      <th>Category</th>
+      <th>Duration</th>
+      <th>Fee</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (course of courses(); track course.id) {
+      <tr>
+        <td>{{ course.id }}</td>
+        <td>{{ course.name }}</td>
+        <td>{{ course.category }}</td>
+        <td>{{ course.duration }}</td>
+        <td>{{ course.fee }}</td>
+        <td><a [routerLink]="['/courses', course.id]">View Details</a></td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6">No courses found</td>
+      </tr>
+    }
+  </tbody>
+</table>

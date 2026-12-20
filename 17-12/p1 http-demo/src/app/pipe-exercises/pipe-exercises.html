@@ -1,0 +1,22 @@
+<h2>Custom Pipe Exercises</h2>
+
+<h3>1. Grade</h3>
+<p>95 → {{ 95 | grade }}</p>
+<p>85 → {{ 85 | grade }}</p>
+<p>65 → {{ 65 | grade }}</p>
+<p>45 → {{ 45 | grade }}</p>
+<p>20 → {{ 20 | grade }}</p>
+<p>150 → {{ 150 | grade }}</p>
+
+<h3>2. File Size</h3>
+<p>500 → {{ 500 | fileSize }}</p>
+<p>1024 → {{ 1024 | fileSize }}</p>
+<p>2048 → {{ 2048 | fileSize }}</p>
+<p>1048576 → {{ 1048576 | fileSize }}</p>
+<p>1073741824 → {{ 1073741824 | fileSize }}</p>
+
+<h3>3. Discount</h3>
+<p>1000 (default 10%) → {{ 1000 | discount }}</p>
+<p>5000, 20% → {{ 5000 | discount:20 }}</p>
+<p>2000, 15% → {{ 2000 | discount:15 }}</p>
+<p>8000, 25% → {{ 8000 | discount:25 | currency:'INR' }}</p>

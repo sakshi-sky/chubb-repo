@@ -1,0 +1,26 @@
+<h2>DebounceTime Demonstration</h2>
+
+<input type="text"
+       placeholder="Enter User ID"
+       #searchBox
+       (input)="searchUser(searchBox.value)">
+
+<hr>
+
+@if (user(); as selectedUser) {
+
+    <h3>User Details</h3>
+
+    <p>ID: {{ selectedUser.id }}</p>
+
+    <p>Name: {{ selectedUser.name }}</p>
+
+    <p>Email: {{ selectedUser.email }}</p>
+
+    <p>Phone: {{ selectedUser.phone }}</p>
+
+} @else {
+
+    <p>No user available.</p>
+
+}

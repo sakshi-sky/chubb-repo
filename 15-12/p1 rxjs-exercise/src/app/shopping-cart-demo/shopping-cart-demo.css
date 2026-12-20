@@ -1,0 +1,108 @@
+.card {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #e3e3e3;
+  border-radius: 16px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+  color: #111;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 0 0 14px;
+}
+
+h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.count-box {
+  text-align: center;
+  padding: 18px;
+  background: #fafafa;
+  border-radius: 10px;
+}
+
+.label {
+  color: #555;
+}
+
+.count {
+  font-size: 54px;
+  font-weight: bold;
+  margin: 4px 0 10px;
+}
+
+button {
+  padding: 12px 18px;
+  border: 1px solid #ddd;
+  border-radius: 24px;
+  background: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.add {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+  margin-left: 8px;
+}
+
+.subscribers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.subscriber {
+  padding: 16px;
+  border: 1px solid #e3e3e3;
+  border-radius: 10px;
+}
+
+.subscriber p {
+  margin: 0 0 14px;
+  color: #666;
+}
+
+.value {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.subscriber button {
+  width: 100%;
+}
+
+.console {
+  background: #151515;
+  color: #eee;
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 90px;
+  margin-bottom: 12px;
+}
+
+.console p {
+  margin: 6px 0 0;
+}
+
+.muted {
+  color: #aaa;
+}
+
+.reset {
+  width: 100%;
+}

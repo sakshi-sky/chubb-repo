@@ -1,0 +1,20 @@
+<h2>Login</h2>
+
+<p>
+  <label for="username">Username: </label>
+  <input type="text" id="username" #username />
+</p>
+
+<p>
+  <label for="password">Password: </label>
+  <input type="password" id="password" #password />
+</p>
+
+<button type="button" [disabled]="loading()" (click)="login(username.value, password.value)">
+  {{ loading() ? 'Logging in...' : 'Login' }}
+</button>
+
+<p style="color: red">{{ errorMessage() }}</p>
+
+<p>Demo username: emilys</p>
+<p>Demo password: emilyspass</p>

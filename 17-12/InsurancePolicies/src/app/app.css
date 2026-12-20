@@ -1,0 +1,23 @@
+h1 {
+  color: #243b64;
+}
+
+nav {
+  padding: 15px;
+  background-color: #eeeeee;
+}
+
+nav a {
+  text-decoration: none;
+  margin: 10px;
+  color: #2563eb;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #dc2626;
+}
+
+hr {
+  margin: 20px 0;
+}

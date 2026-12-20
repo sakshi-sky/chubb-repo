@@ -1,0 +1,10 @@
+<h2>Available Insurance Policies</h2>
+
+<ul>
+  @for (policy of policies; track policy.id) {
+    <li>
+      {{ policy.name }} -
+      <a [routerLink]="['/policy-details', policy.id]">View Details</a>
+    </li>
+  }
+</ul>

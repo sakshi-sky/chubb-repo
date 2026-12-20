@@ -1,0 +1,2 @@
+nav a { margin-right: 16px; text-decoration: none; color: #1a4fa0; }
+nav a.active { font-weight: bold; text-decoration: underline; }

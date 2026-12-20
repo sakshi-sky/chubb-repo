@@ -1,0 +1,12 @@
+<h2>Policy Details</h2>
+
+@if (policy) {
+  <p>Policy ID: {{ id }}</p>
+  <p>Name: {{ policy.name }}</p>
+  <p>Yearly Premium: ₹{{ policy.premium }}</p>
+  <p>Cover Amount: ₹{{ policy.cover }}</p>
+} @else {
+  <p>No policy found with ID {{ id }}.</p>
+}
+
+<a routerLink="/policies">Back to Policies</a>

@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #fafafa;
+}
+
+.container {
+  width: 90%;
+  max-width: 575px;
+  margin: 55px auto;
+  padding: 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  background: white;
+}
+
+h3 {
+  font-size: 16px;
+  margin: 0 0 22px;
+}
+
+.cart-counter {
+  text-align: center;
+  padding: 0 0 20px;
+}
+
+.cart-counter p {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 5px;
+}
+
+.cart-counter h1 {
+  font-size: 36px;
+  margin: 5px 0;
+}
+
+.cart-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+button {
+  cursor: pointer;
+  border-radius: 20px;
+  padding: 8px 15px;
+  font-size: 12px;
+}
+
+.add-btn {
+  background: #111;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+
+.remove-btn {
+  border: none;
+  background: #f5f5f5;
+  color: #555;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.subscribers {
+  display: flex;
+  gap: 10px;
+}
+
+.subscriber-card {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  padding: 10px;
+}
+
+.subscriber-card h4 {
+  font-size: 12px;
+  margin: 2px 0 10px;
+}
+
+.subscriber-card p {
+  font-size: 12px;
+  color: #777;
+}
+
+.subscriber-card h2 {
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.subscriber-card button {
+  width: 100%;
+  background: white;
+  border: 1px solid #ddd;
+  padding: 4px;
+}
+
+.console {
+  background: #171717;
+  color: white;
+  min-height: 96px;
+  margin-top: 10px;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.console p {
+  margin: 0 0 5px;
+}
+
+.console div,
+.console span {
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.reset-btn {
+  width: 100%;
+  background: white;
+  border: 1px solid #ddd;
+  margin-top: 10px;
+}
+
+@media (max-width: 450px) {
+  .subscribers {
+    flex-direction: column;
+  }
+}

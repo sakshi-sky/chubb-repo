@@ -1,0 +1,74 @@
+.box {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 16px;
+  border: 1px solid #e3e3e3;
+  border-radius: 16px;
+  font-family: Arial, sans-serif;
+}
+
+.scoreboard {
+  background: #24402f;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.scoreboard h3 {
+  margin: 0 0 12px;
+}
+
+.runs {
+  font-size: 52px;
+  font-weight: bold;
+}
+
+.small {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.buttons {
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 6px 16px;
+  margin: 0 4px;
+  border: 1px solid #ddd;
+  border-radius: 18px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.scoreboard button {
+  background: transparent;
+  color: #fff;
+  border-color: #8aa593;
+}
+
+.subscribers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.subscriber {
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.subscriber h4 {
+  margin: 0 0 14px;
+}
+
+.value {
+  font-size: 22px;
+  margin-bottom: 14px;
+}

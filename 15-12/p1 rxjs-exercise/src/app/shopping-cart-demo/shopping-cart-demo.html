@@ -1,0 +1,35 @@
+<div class="card">
+
+    <h2>🛒 Shopping Cart</h2>
+
+    <div class="count-box">
+        <div class="label">Current Cart Count</div>
+        <div class="count">{{ count() }}</div>
+
+        <button class="remove" (click)="removeProduct()" [disabled]="count() === 0">− Remove</button>
+        <button class="add" (click)="addProduct()">+ Add Product</button>
+    </div>
+
+    <div class="subscribers">
+        @for (s of subscribers; track s.name) {
+            <div class="subscriber">
+                <h3>{{ s.name }}</h3>
+                <p>{{ s.subscribed() ? 'Subscribed' : 'Not subscribed' }}</p>
+                <div class="value">{{ s.value() ?? '—' }}</div>
+                <button (click)="toggle(s)">{{ s.subscribed() ? 'Unsubscribe' : 'Subscribe' }}</button>
+            </div>
+        }
+    </div>
+
+    <div class="console">
+        <div>Console output</div>
+        @for (line of output(); track $index) {
+            <p>{{ line }}</p>
+        } @empty {
+            <p class="muted">No subscriber output yet.</p>
+        }
+    </div>
+
+    <button class="reset" (click)="resetDemo()">Reset Demo</button>
+
+</div>

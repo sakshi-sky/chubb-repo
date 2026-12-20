@@ -1,0 +1,46 @@
+<h2>Employee Grade Pipe</h2>
+
+<p>95: {{ 95 | grade }}</p>
+<p>85: {{ 85 | grade }}</p>
+<p>65: {{ 65 | grade }}</p>
+<p>45: {{ 45 | grade }}</p>
+<p>25: {{ 25 | grade }}</p>
+<p>110: {{ 110 | grade }}</p>
+
+<br><br>
+
+<h2>File Size Conversion Pipe</h2>
+
+<p>500: {{ 500 | size }}</p>
+<p>1024: {{ 1024 | size }}</p>
+<p>2048: {{ 2048 | size }}</p>
+<p>1048576: {{ 1048576 | size }}</p>
+<p>1073741824: {{ 1073741824 | size }}</p>
+
+
+<br><br>
+
+
+<h2>Discount Pipe</h2>
+
+<p>₹1000 with 10% discount:
+  {{ 1000 | discount }}
+</p>
+
+<p>₹5000 with 20% discount:
+  {{ 5000 | discount:20 }}
+</p>
+
+<p>₹2000 with 15% discount:
+  {{ 2000 | discount:15 }}
+</p>
+
+<p>₹8000 with 25% discount:
+  {{ 8000 | discount:25 }}
+</p>
+
+<h3>Currency Formatting</h3>
+
+<p>
+  {{ 8000 | discount:25 | currency:'INR' }}
+</p>

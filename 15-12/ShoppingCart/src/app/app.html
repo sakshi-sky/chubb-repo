@@ -1,0 +1,74 @@
+
+<div class="container">
+
+  <h3>🛒 Shopping Cart</h3>
+
+  <div class="cart-counter">
+    <p>Current Cart Count</p>
+    <h1>{{ cartCount }}</h1>
+
+    <div class="cart-buttons">
+      <button class="remove-btn"
+              (click)="removeProduct()"
+              [disabled]="cartCount === 0">
+        − &nbsp; Remove
+      </button>
+
+      <button class="add-btn" (click)="addProduct()">
+        + &nbsp; Add Product
+      </button>
+    </div>
+  </div>
+
+  <div class="subscribers">
+
+    <!-- Subscriber 1 -->
+    <div class="subscriber-card">
+      <h4>Subscriber 1</h4>
+
+      <p>
+        {{ subscriber1Active ? 'Subscribed' : 'Not subscribed' }}
+      </p>
+
+      <h2>{{ subscriber1Value }}</h2>
+
+      <button (click)="subscribe1()">
+        {{ subscriber1Active ? 'Unsubscribe' : 'Subscribe' }}
+      </button>
+    </div>
+
+    <!-- Subscriber 2 -->
+    <div class="subscriber-card">
+      <h4>Subscriber 2</h4>
+
+      <p>
+        {{ subscriber2Active ? 'Subscribed' : 'Not subscribed' }}
+      </p>
+
+      <h2>{{ subscriber2Value }}</h2>
+
+      <button (click)="subscribe2()">
+        {{ subscriber2Active ? 'Unsubscribe' : 'Subscribe' }}
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Console Output -->
+  <div class="console">
+    <p>Console output</p>
+
+    @if (consoleOutput.length === 0) {
+      <span>No subscriber output yet.</span>
+    }
+
+    @for (message of consoleOutput; track $index) {
+      <div>{{ message }}</div>
+    }
+  </div>
+
+  <button class="reset-btn" (click)="resetDemo()">
+    Reset Demo
+  </button>
+
+</div>

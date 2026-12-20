@@ -1,0 +1,48 @@
+<h2>Post Management</h2>
+
+@if (message()) { <p class="ok">{{ message() }}</p> }
+@if (error()) { <p class="err">{{ error() }}</p> }
+@if (loading()) { <p>Loading...</p> }
+
+<section>
+  <h3>All posts</h3>
+  <button (click)="loadPosts()">Load all posts</button>
+</section>
+
+<section>
+  <h3>Find by ID</h3>
+  <input #idBox placeholder="Post ID (1-100)">
+  <button (click)="getById(idBox.value)">Get post</button>
+  @if (selected(); as p) {
+    <div class="card">
+      <b>#{{ p.id }} {{ p.title }}</b>
+      <p>{{ p.body }}</p>
+    </div>
+  }
+</section>
+
+<section>
+  <h3>Create post</h3>
+  <input #newTitle placeholder="Title">
+  <input #newBody placeholder="Body">
+  <button (click)="create(newTitle.value, newBody.value); newTitle.value=''; newBody.value=''">Create</button>
+</section>
+
+<section>
+  <h3>Posts ({{ posts().length }})</h3>
+  @for (p of posts(); track p.id) {
+    <div class="card">
+      @if (editingId() === p.id) {
+        <input #t [value]="p.title">
+        <input #b [value]="p.body">
+        <button (click)="update(p, t.value, b.value)">Save</button>
+        <button (click)="cancelEdit()">Cancel</button>
+      } @else {
+        <b>#{{ p.id }} {{ p.title }}</b>
+        <p>{{ p.body }}</p>
+        <button (click)="edit(p)">Edit</button>
+        <button (click)="remove(p.id!)">Delete</button>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,19 @@
+<h2>Exercise 3: Ten numbers (interval + take)</h2>
+
+<button (click)="startObservable()">
+    Start Observable
+</button>
+
+<button (click)="stopObservable()">
+    Stop Observable
+</button>
+
+<p>Status: {{ status() }}</p>
+
+<ul>
+    @for (item of results(); track $index) {
+        <li>{{ item }}</li>
+    } @empty {
+        <li>No values yet</li>
+    }
+</ul>
