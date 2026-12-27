@@ -1,0 +1,67 @@
+<h2>Login</h2>
+
+<form #loginForm="ngForm" (ngSubmit)="login()">
+
+  <p>
+    <label>Username: </label>
+    <input
+      type="text"
+      name="username"
+      [(ngModel)]="username"
+      required
+    >
+  </p>
+
+  <p>
+    <label>Password: </label>
+    <input
+      type="password"
+      name="password"
+      [(ngModel)]="password"
+      required
+    >
+  </p>
+
+  <button
+    type="submit"
+    [disabled]="loginForm.invalid || loading()"
+  >
+    {{ loading() ? 'Logging in...' : 'Login' }}
+  </button>
+
+</form>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<p>
+  Public demo credentials:
+  <code>emilys / emilyspass</code>
+</p>
+
+<a
+  href="https://dummyjson.com/users"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Find normal user credentials
+</a>
+
+<hr>
+
+<p>Offline demonstration (simulated roles):</p>
+
+<button
+  (click)="demoLogin('admin')"
+  [disabled]="loading()"
+>
+  Demo Admin
+</button>
+
+<button
+  (click)="demoLogin('user')"
+  [disabled]="loading()"
+>
+  Demo User
+</button>

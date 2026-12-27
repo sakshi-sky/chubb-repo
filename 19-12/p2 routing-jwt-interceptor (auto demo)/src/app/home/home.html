@@ -1,0 +1,11 @@
+<h2>Home</h2>
+<p>Login with the API, from the 19 Dec class:</p>
+<ul>
+  <li>Login: POST to dummyjson.com/auth/login with HttpClient (emilys / emilyspass)</li>
+  <li>The access token is saved in localStorage and in a signal in the Auth service</li>
+  <li>Route guard: Payroll opens only when the token is present</li>
+  <li>Interceptor: the request to the protected /auth/me API gets the Authorization: Bearer header, so the Get Profile button on Payroll can read the logged in user</li>
+  <li>Admin guard: the Admin page opens only when the role saved at login is admin, otherwise Access Denied</li>
+  <li>Route resolver: Reports waits 3 seconds for its data before opening</li>
+  <li>Logout removes the token</li>
+</ul>

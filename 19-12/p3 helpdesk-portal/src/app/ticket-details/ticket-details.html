@@ -1,0 +1,27 @@
+@if (ticket(); as t) {
+
+  <h3>Ticket #{{ t.id }}</h3>
+
+  <p>Issue: {{ t.issue }}</p>
+
+  <p>Department: {{ t.department }}</p>
+
+  <p>Priority: {{ t.priority }}</p>
+
+  <p>Status: <strong>{{ t.status }}</strong></p>
+
+  @if (auth.isAdmin() && t.status === 'Open') {
+    <button (click)="resolveTicket()">
+      Resolve Ticket
+    </button>
+  }
+
+} @else {
+  <p>Ticket not found.</p>
+}
+
+<p>
+  <a routerLink="/dashboard/tickets">
+    Back to Tickets
+  </a>
+</p>

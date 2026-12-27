@@ -1,0 +1,10 @@
+<h2>Login</h2>
+
+<p><input type="text" placeholder="Username" #username /></p>
+<p><input type="password" placeholder="Password" #password /></p>
+
+<button (click)="login(username.value, password.value)">Login</button>
+
+<p style="color: red">{{ errorMessage() }}</p>
+
+<p>Demo username: emilys, password: emilyspass (dummyjson.com)</p>

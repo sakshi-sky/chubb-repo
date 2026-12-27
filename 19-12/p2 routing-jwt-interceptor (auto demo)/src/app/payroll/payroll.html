@@ -1,0 +1,14 @@
+<h2>Payroll Management</h2>
+
+<button (click)="getProfile()">Get Profile</button>
+
+@if (user(); as u) {
+
+  <p>First Name: {{ u.firstName }}</p>
+  <p>Last Name: {{ u.lastName }}</p>
+  <p>Email: {{ u.email }}</p>
+  <p>Username: {{ u.username }}</p>
+
+}
+
+<p>{{ errorMessage() }}</p>

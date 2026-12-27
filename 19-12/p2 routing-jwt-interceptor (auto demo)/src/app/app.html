@@ -1,0 +1,33 @@
+<h1>Company Portal</h1>
+
+<a routerLink="/">Home</a>
+&nbsp;
+
+<a routerLink="/reports">Reports</a>
+&nbsp;
+
+<a routerLink="/payroll">Payroll</a>
+&nbsp;
+
+@if (auth.isLoggedIn() && auth.role() === 'admin') {
+
+  <a routerLink="/admin">Administration</a>
+  &nbsp;
+
+}
+
+@if (auth.isLoggedIn()) {
+
+  <button (click)="logout()">Logout</button>
+
+  <p>Current Role: {{ auth.role() }}</p>
+
+} @else {
+
+  <a routerLink="/login">Login</a>
+
+}
+
+<hr>
+
+<router-outlet></router-outlet>

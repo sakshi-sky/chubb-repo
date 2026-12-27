@@ -1,0 +1,10 @@
+body {
+  font-family: "Times New Roman", serif;
+  background-color: white;
+  color: black;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #aaa;
+}

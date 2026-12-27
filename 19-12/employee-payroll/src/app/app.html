@@ -1,0 +1,68 @@
+
+<!-- 1st one demo
+<a routerLink="/employee"
+   [queryParams]="{ department: 'IT' }">
+   IT Employees
+</a>
+
+&nbsp;
+
+<a routerLink="/employee"
+   [queryParams]="{ department: 'HR' }">
+   HR Employees
+</a>
+<router-outlet></router-outlet>
+<hr> -->
+
+
+<!-- 2nd demo child routes 
+
+
+ <h1>Company Portal</h1>
+ <nav>
+   <a routerLink="/employee" [queryParams]="{ department: 'IT' }">IT Employees</a>
+   &nbsp;
+   <a routerLink="/employee" [queryParams]="{ department: 'HR' }">HR Employees</a>
+ </nav>
+ <router-outlet></router-outlet>
+
+2nd demo child routes -->
+
+<!-- Lazy loading demonstration,eager loading -->
+<!-- 
+<h1>Company Portal</h1>
+
+<a routerLink="/">Home</a>
+&nbsp;
+
+<a routerLink="/payroll">Payroll</a>
+&nbsp;
+
+<a routerLink="/reports">Reports</a>
+&nbsp;
+
+<a routerLink="/login">Login</a>
+&nbsp;
+<hr>
+
+<router-outlet></router-outlet> -->
+
+//4.auth guard demonstration
+<h1>Company Portal</h1>
+
+<a routerLink="/">Home</a>
+&nbsp;
+
+<a routerLink="/payroll">Payroll</a>
+&nbsp;
+
+<a routerLink="/reports">Reports</a>
+&nbsp;
+
+@if (auth.isLoggedIn()) {
+  <button (click)="logout()">Logout</button>
+} @else {
+  <a routerLink="/login">Login</a>
+}
+<hr>
+<router-outlet></router-outlet>
