@@ -6,7 +6,7 @@ It is meant to keep daily updates of the .Net FSD track sessions along with docu
 
 | Date | Topics Covered |
 |------|----------------|
-| 07-12-2026 | Git/GitHub + Database queries (hands-on) and RDBMS concepts |
+| 07/12/2026 | Git/GitHub + Database queries (hands-on) and RDBMS concepts |
 | 08-12-2026 | MS SQL + MongoDB Concepts w CRUD, CTEs and Normalization Practice |
 | 09-12-2026 | SOLID Principlles, SDLC, Agile, Scrum, and Design Patterns |
 | 10-12-2026 | JavaScript and Angular Basics, async vs sync, fetch API w REST |
