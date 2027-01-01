@@ -1,0 +1,43 @@
+@host = http://localhost:5041
+
+POST {{host}}/api/courses
+Content-Type: application/json
+
+{ "name": "C# and .NET", "durationInMonths": 3 }
+
+###
+
+GET {{host}}/api/courses
+Accept: application/json
+
+###
+
+GET {{host}}/api/courses/1/students
+Accept: application/json
+
+###
+
+POST {{host}}/api/students
+Content-Type: application/json
+
+{ "firstName": "Rahul", "lastName": "Sharma", "address": "Pune", "phoneNumber": 987654321, "courseId": 1 }
+
+###
+
+GET {{host}}/api/students
+Accept: application/json
+
+###
+
+PUT {{host}}/api/students/1
+Content-Type: application/json
+
+{ "id": 1, "firstName": "Rahul", "lastName": "Sharma", "address": "Mumbai", "phoneNumber": 987654321, "courseId": 1 }
+
+###
+
+DELETE {{host}}/api/students/1
+
+###
+
+DELETE {{host}}/api/courses/1

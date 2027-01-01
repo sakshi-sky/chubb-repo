@@ -1,0 +1,13 @@
+@model Student
+
+<h1>Student</h1>
+
+<p>Id: @Model.Id</p>
+
+<p>Name: @Model.Name</p>
+
+<p>Course: @Model.Course</p>
+
+<p>Marks: @Model.Marks</p>
+
+<a asp-controller="Student" asp-action="Create">Add student</a>

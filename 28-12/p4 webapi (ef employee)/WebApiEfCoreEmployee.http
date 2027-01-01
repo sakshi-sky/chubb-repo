@@ -1,0 +1,40 @@
+@host = http://localhost:5074
+
+GET {{host}}/api/employees
+Accept: application/json
+
+###
+
+GET {{host}}/api/employees/1
+Accept: application/json
+
+###
+
+POST {{host}}/api/employees
+Content-Type: application/json
+
+{
+  "name": "Rahul Sharma",
+  "email": "rahul@example.com",
+  "department": "IT",
+  "salary": 45000,
+  "joinedOn": "2026-12-28"
+}
+
+###
+
+PUT {{host}}/api/employees/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Rahul Sharma",
+  "email": "rahul@example.com",
+  "department": "Finance",
+  "salary": 52000,
+  "joinedOn": "2026-12-28"
+}
+
+###
+
+DELETE {{host}}/api/employees/1

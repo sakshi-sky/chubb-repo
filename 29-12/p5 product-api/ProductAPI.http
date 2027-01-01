@@ -1,0 +1,42 @@
+@host = http://localhost:5300
+
+GET {{host}}/api/products
+Accept: application/json
+
+###
+
+GET {{host}}/api/products/1
+Accept: application/json
+
+###
+
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "title": "Cricket Helmet",
+  "description": "Protective cricket helmet",
+  "category": "sports-accessories",
+  "price": 44.99,
+  "stock": 12,
+  "thumbnail": "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/thumbnail.webp"
+}
+
+###
+
+PUT {{host}}/api/products/10
+Content-Type: application/json
+
+{
+  "id": 10,
+  "title": "Cricket Helmet",
+  "description": "Protective cricket helmet",
+  "category": "sports-accessories",
+  "price": 39.99,
+  "stock": 10,
+  "thumbnail": "https://cdn.dummyjson.com/product-images/sports-accessories/cricket-helmet/thumbnail.webp"
+}
+
+###
+
+DELETE {{host}}/api/products/10

@@ -1,0 +1,37 @@
+<h2>Employees</h2>
+
+@if (loading()) {
+  <p>Loading employees...</p>
+} @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+  <button (click)="loadEmployees()">Try again</button>
+} @else {
+  <p>Total employees: {{ employees().length }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Designation</th>
+        <th>City</th>
+        <th>Salary</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (e of employees(); track e.id) {
+        <tr>
+          <td>{{ e.id }}</td>
+          <td>{{ e.name }}</td>
+          <td>{{ e.email }}</td>
+          <td>{{ e.department }}</td>
+          <td>{{ e.designation }}</td>
+          <td>{{ e.city }}</td>
+          <td class="salary">{{ e.salary | currency: 'INR' : 'symbol' : '1.0-0' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

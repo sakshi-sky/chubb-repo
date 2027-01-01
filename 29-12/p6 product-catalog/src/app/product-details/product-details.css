@@ -1,0 +1,37 @@
+.back {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: #1f3a5f;
+}
+
+.details {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.details img {
+  width: 320px;
+  max-width: 100%;
+  background: #f1f4f8;
+  border-radius: 6px;
+}
+
+.info h2 {
+  margin-top: 0;
+}
+
+.category {
+  color: #5b6b7c;
+  text-transform: capitalize;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.id {
+  color: #5b6b7c;
+  font-size: 13px;
+}

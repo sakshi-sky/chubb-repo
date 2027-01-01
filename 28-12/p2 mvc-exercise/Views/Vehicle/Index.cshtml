@@ -1,0 +1,37 @@
+@using System.Globalization
+@model List<Vehicle>
+
+@{
+    ViewData["Title"] = "Vehicles";
+    var inr = CultureInfo.GetCultureInfo("en-IN");
+}
+
+<h2>All Vehicles</h2>
+
+<p>Total vehicles: <b>@Model.Count</b></p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Year</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.Id</td>
+                <td>@v.Brand</td>
+                <td>@v.ModelName</td>
+                <td>@v.ManufacturingYear</td>
+                <td>₹@v.Price.ToString("N0", inr)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Vehicle" asp-action="Expensive">Vehicles above ₹2,00,000</a>

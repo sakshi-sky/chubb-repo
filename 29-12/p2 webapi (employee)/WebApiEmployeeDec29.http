@@ -1,0 +1,9 @@
+@host = http://localhost:5200
+
+GET {{host}}/api/employees
+Accept: application/json
+
+###
+
+GET {{host}}/api/employees/1
+Accept: application/json

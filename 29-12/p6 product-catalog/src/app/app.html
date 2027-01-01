@@ -1,0 +1,9 @@
+<nav>
+  <span class="brand">Product Catalog</span>
+  <a routerLink="/products" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active">Products</a>
+  <a routerLink="/products/new" routerLinkActive="active">Add product</a>
+</nav>
+
+<main>
+  <router-outlet />
+</main>

@@ -1,0 +1,22 @@
+nav {
+  display: flex;
+  gap: 24px;
+  padding: 14px 32px;
+  background: #1f3a5f;
+}
+
+nav a {
+  color: #d6e4f5;
+  text-decoration: none;
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+nav a.active {
+  color: #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+main {
+  padding: 24px 32px;
+}

@@ -1,0 +1,62 @@
+<a class="back" routerLink="/products">&larr; Back to products</a>
+
+<h2>{{ isEdit() ? 'Edit product' : 'Add product' }}</h2>
+
+@if (errorMessage()) {
+  <div class="message-box">{{ errorMessage() }}</div>
+}
+
+@if (loading()) {
+  <p>Loading product...</p>
+} @else if (!loadFailed()) {
+  <form [formGroup]="productForm" (ngSubmit)="save()">
+
+    <label for="title">Title</label>
+    <input id="title" type="text" formControlName="title" />
+    @if (hasError('title', 'required')) {
+      <small class="error">Title is required</small>
+    }
+
+    <label for="description">Description</label>
+    <textarea id="description" rows="3" formControlName="description"></textarea>
+
+    <label for="category">Category</label>
+    <input id="category" type="text" formControlName="category" />
+    @if (hasError('category', 'required')) {
+      <small class="error">Category is required</small>
+    }
+
+    <label for="price">Price</label>
+    <input id="price" type="number" step="0.01" formControlName="price" />
+    @if (hasError('price', 'required') || hasError('price', 'min')) {
+      <small class="error">Price must be greater than 0</small>
+    }
+
+    <label for="stock">Stock</label>
+    <input id="stock" type="number" formControlName="stock" />
+    @if (hasError('stock', 'required') || hasError('stock', 'min') || hasError('stock', 'pattern')) {
+      <small class="error">Stock must be a whole number, zero or greater</small>
+    }
+
+    <label for="thumbnail">Image URL</label>
+    <input id="thumbnail" type="text" formControlName="thumbnail" />
+    @if (hasError('thumbnail', 'required')) {
+      <small class="error">Image URL is required</small>
+    }
+    @if (hasError('thumbnail', 'pattern')) {
+      <small class="error">Enter a valid URL that starts with http:// or https://</small>
+    }
+
+    @if (productForm.controls.thumbnail.valid && productForm.controls.thumbnail.value) {
+      <img class="preview" [src]="productForm.controls.thumbnail.value" alt="Image preview" />
+    }
+
+    <div class="buttons">
+      <button type="submit" [disabled]="saving()">
+        {{ isEdit() ? 'Save changes' : 'Add product' }}
+      </button>
+      <a class="button secondary" routerLink="/products">Cancel</a>
+    </div>
+
+  </form>
+}

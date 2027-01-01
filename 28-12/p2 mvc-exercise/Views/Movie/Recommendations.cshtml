@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Recommendations";
+}
+
+<h2>Recommended Movies</h2>
+
+<ol>
+    @foreach (string movie in ViewBag.Movies)
+    {
+        <li>@movie</li>
+    }
+</ol>
+
+<a asp-controller="Movie" asp-action="Index">Back to movie information</a>

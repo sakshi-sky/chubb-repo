@@ -1,0 +1,25 @@
+@model MvcStudentDec28.Models.Student
+
+<h1>Student Registration</h1>
+
+<form asp-controller="Student" asp-action="Create" method="post">
+
+    <label>Student ID</label>
+    <input asp-for="Id" />
+    <br /><br />
+
+    <label>Name</label>
+    <input asp-for="Name" />
+    <br /><br />
+
+    <label>Course</label>
+    <input asp-for="Course" />
+    <br /><br />
+
+    <label>Marks</label>
+    <input asp-for="Marks" />
+    <br /><br />
+
+    <button type="submit">Register</button>
+
+</form>

@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Booking Confirmation";
+}
+
+<h2>Booking Confirmation</h2>
+
+<p><i>@ViewBag.Mode</i></p>
+
+<table class="table table-bordered w-auto">
+    <thead>
+        <tr>
+            <th>Value</th>
+            <th>Set with</th>
+            <th>Shown</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Booking message</td>
+            <td>TempData</td>
+            <td>@(ViewBag.Message ?? "not available")</td>
+        </tr>
+        <tr>
+            <td>Hotel name</td>
+            <td>ViewData</td>
+            <td>@(ViewData["Hotel"] ?? "not available (lost after the redirect)")</td>
+        </tr>
+        <tr>
+            <td>Room type</td>
+            <td>ViewBag</td>
+            <td>@(ViewBag.RoomType ?? "not available (lost after the redirect)")</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>Refresh this page to see whether the booking message is still there.</p>
+
+<a asp-controller="Reservation" asp-action="Index">Back to reservation</a>

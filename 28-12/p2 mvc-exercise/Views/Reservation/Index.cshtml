@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Hotel Reservation";
+}
+
+<h2>Hotel Reservation</h2>
+
+<p>Each link books a room and redirects to a confirmation page.</p>
+
+<ul>
+    <li><a asp-controller="Reservation" asp-action="Book">Book (plain TempData)</a></li>
+    <li><a asp-controller="Reservation" asp-action="Book" asp-route-mode="keep">Book (TempData.Keep)</a></li>
+    <li><a asp-controller="Reservation" asp-action="Book" asp-route-mode="peek">Book (TempData.Peek)</a></li>
+</ul>

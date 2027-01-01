@@ -1,0 +1,26 @@
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 1px solid #c8d1dc;
+  padding: 8px 12px;
+  text-align: left;
+}
+
+th {
+  background: #e8eef5;
+}
+
+tbody tr:nth-child(even) {
+  background: #f6f8fb;
+}
+
+.salary {
+  text-align: right;
+}
+
+.error {
+  color: #b00020;
+}

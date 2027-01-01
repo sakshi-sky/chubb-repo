@@ -1,0 +1,19 @@
+@using System.Globalization
+@model Employee
+
+@{
+    ViewData["Title"] = "Employee Details";
+}
+
+<h2>Employee Details</h2>
+
+<table class="table table-bordered w-auto">
+    <tr><th>Id</th><td>@Model.Id</td></tr>
+    <tr><th>Name</th><td>@Model.Name</td></tr>
+    <tr><th>Email</th><td>@Model.Email</td></tr>
+    <tr><th>Department</th><td>@Model.Department</td></tr>
+    <tr><th>Experience</th><td>@Model.Experience years</td></tr>
+    <tr><th>Salary</th><td>₹@Model.Salary.ToString("N0", CultureInfo.GetCultureInfo("en-IN"))</td></tr>
+</table>
+
+<a asp-controller="Employee" asp-action="Register">Register another employee</a>

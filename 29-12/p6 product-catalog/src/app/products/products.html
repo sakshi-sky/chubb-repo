@@ -1,0 +1,33 @@
+<div class="heading">
+  <h2>Products</h2>
+  <a class="button" routerLink="/products/new">Add product</a>
+</div>
+
+@if (errorMessage()) {
+  <div class="message-box">{{ errorMessage() }}</div>
+}
+
+@if (loading()) {
+  <p>Loading products...</p>
+} @else {
+  @if (products().length > 0 || !errorMessage()) {
+    <p>Total products: {{ products().length }}</p>
+  }
+
+  <div class="grid">
+    @for (p of products(); track p.id) {
+      <div class="card">
+        <img [src]="p.thumbnail" [alt]="p.title" />
+        <h3>{{ p.title }}</h3>
+        <p class="category">{{ p.category }}</p>
+        <p class="price">{{ p.price | currency }}</p>
+        <p>Stock: {{ p.stock }}</p>
+        <div class="actions">
+          <a class="button secondary" [routerLink]="['/products', p.id]">View</a>
+          <a class="button secondary" [routerLink]="['/products', p.id, 'edit']">Edit</a>
+          <button class="danger" (click)="deleteProduct(p)">Delete</button>
+        </div>
+      </div>
+    }
+  </div>
+}
